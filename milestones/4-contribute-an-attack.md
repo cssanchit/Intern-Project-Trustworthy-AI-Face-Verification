@@ -11,7 +11,7 @@ Complete the first three steps and Quiz 2 before starting.
 1. Browse [TransferAttack](https://github.com/Trustworthy-AI-Group/TransferAttack) for research ideas. Choose a recent paper and read its method and experimental setup. TransferAttack targets image classification and uses PyTorch; our face verification pipeline uses TensorFlow, so its code may need adaptation. The paper's original code, if available, can help you understand the method.
 2. Check the [public attack catalog](https://github.com/cssanchit/face-recognition-transfer-attacks#attack-catalog), its [attack folders](https://github.com/cssanchit/face-recognition-transfer-attacks/tree/main/attacks), and the attack registry in `core/transfer_attack_core.py`. Many methods have already been contributed by earlier students. Check related names and variants as well as the exact name. A documented but incomplete method is not automatically a new contribution.
 3. Choose a method that is not already implemented in the public repository. Write down the paper link, the method name, what it does, and which existing implementations you checked.
-4. Open an issue in the [learning repository](https://github.com/cssanchit/Intern-Project/issues) describing your choice. The maintainer can identify overlap or suggest changes. You can continue reading and planning while waiting for feedback.
+4. Open an issue in the [learning repository](https://github.com/cssanchit/Intern-Project-Trustworthy-AI-Face-Verification/issues) describing your choice. The maintainer can identify overlap or suggest changes. You can continue reading and planning while waiting for feedback.
 
 ## 2. Implement the method
 

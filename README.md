@@ -1,4 +1,4 @@
-# Face verification and adversarial attacks
+# Intern Project: Trustworthy AI for Face Verification
 
 ![Illustration of the learning journey from face verification to adversarial robustness](assets/project-banner.svg)
 
