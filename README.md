@@ -1,8 +1,8 @@
 # Intern Project: Trustworthy AI for Face Verification
 
-![Illustration of the learning journey from face verification to adversarial robustness](assets/project-banner.svg)
+![Face verification and adversarial robustness project overview](assets/project-banner.svg)
 
-**Curious about how a face verification system makes a decision—and how that decision can be challenged?** This open, self-paced project takes you from the basics to hands-on experiments and an optional research contribution. It can be used as a 2–3 month summer or winter project, at a pace that works for you.
+This student project introduces face verification and the evaluation of adversarial attacks. It combines foundational lessons, practical experiments, quizzes, and an optional research contribution. The material can be used for a summer or winter internship.
 
 [**Start with face verification →**](milestones/1-face-verification.md)
 
@@ -10,9 +10,9 @@
 
 Face verification is used to compare a person's face with a reference image. Like other machine learning systems, it can make mistakes, and carefully chosen changes to an image can affect its decisions. Understanding these limitations helps researchers evaluate systems more carefully and develop more reliable technology.
 
-Here you will learn to ask useful questions: What does a similarity score actually mean? How does an adversarial example change a decision? Does an attack work on another model, or only the one used to create it? You'll learn to support your answers with experiments rather than assumptions.
+The exercises cover similarity scores, threshold-based decisions, adversarial perturbations, and the distinction between same-model evaluation and transfer to another model. Students document their methods, results, and limitations.
 
-## Your learning path
+## Project structure
 
 Follow the steps in order. Each builds on the previous one; you do not need the project dataset for the first two.
 
@@ -22,7 +22,7 @@ Learn how face images become embeddings, how similarity and thresholds lead to a
 
 **[Start lesson 1 →](milestones/1-face-verification.md)**
 
-### 2 · Explore adversarial attacks
+### 2 · Study adversarial attacks
 
 Learn the ideas behind adversarial examples and FGSM. Run a classifier experiment with different perturbation budgets using the [FGSM worksheet](milestones/fgsm-worksheet.md), then submit [Quiz 1](https://forms.gle/WAP1PsQSv51t5KHu5).
 
@@ -34,20 +34,20 @@ Apply existing attacks to a fixed set of face pairs, calculate similarity and br
 
 **[Start lesson 3 →](milestones/3-facesm-reproduction.md)**
 
-### 4 · Explore a research contribution
+### 4 · Research contribution
 
 Choose a research paper, adapt a method to face verification, and compare it with an existing baseline. Share your code and results through a draft pull request for review. This is an advanced step; a contribution is considered for inclusion after review, and acceptance is not guaranteed.
 
-**[Explore the contribution guide →](milestones/4-contribute-an-attack.md)**
+**[Read the contribution guide →](milestones/4-contribute-an-attack.md)**
 
-## What you'll take away
+## Expected outcomes
 
 - An understanding of face verification, its decisions and common errors.
 - A practical FGSM notebook and an explanation of your observations.
 - Experience running and reporting a face verification experiment with a clear evaluation protocol.
-- A chance to read research, implement an idea and participate in an open-source review.
+- An optional research implementation and contribution for review.
 
-You don't need to know everything at the start. Work through the examples, record what you observe, and ask questions when you get stuck.
+Record observations and report any errors or incomplete work.
 
 ## Before you begin
 
