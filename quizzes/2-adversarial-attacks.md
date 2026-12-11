@@ -1,0 +1,23 @@
+# Quiz 2: Adversarial attacks
+
+Choose one answer for each question, then expand the answer key. This quiz is self-graded and does not submit responses.
+
+1. What is the goal of impersonation? A. Make different identities match B. Make a genuine pair fail C. Detect a face
+2. With `similarity >= threshold` as the match rule, when does dodging breach verification? A. At or above the threshold B. Below the threshold C. At every score
+3. Which model generates an attack? A. Surrogate B. Dataset C. Threshold
+4. What demonstrates cross-model transfer? A. Evaluating only on the same model B. Evaluating generated examples on a different victim C. Changing the filename
+5. What does a perturbation budget constrain? A. The allowable input change under a specified norm and scale B. The number of identities in the dataset C. The number of quiz attempts
+6. What does mirror fusion use? A. An image and its horizontal flip B. Only the filename C. Two unrelated identities
+
+<details><summary>Answer key and explanations</summary>
+
+1. **A.** Impersonation attempts to make an impostor pair match.
+2. **B.** A genuine pair fails the stated match rule below the threshold.
+3. **A.** The surrogate supplies the model used to construct the adversarial example.
+4. **B.** Transfer concerns evaluation on a different victim; details of model access still matter.
+5. **A.** A budget must be interpreted with the norm and pixel scale.
+6. **A.** FaceSM combines embeddings from the original view and a horizontally mirrored view.
+
+</details>
+
+Return to [Milestone 2](../milestones/2-adversarial-attacks.md) or continue to [Milestone 3](../milestones/3-facesm-reproduction.md).
