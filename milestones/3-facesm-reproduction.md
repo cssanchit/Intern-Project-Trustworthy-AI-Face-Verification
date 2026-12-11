@@ -25,25 +25,29 @@ Use [`pairs-20.csv`](pairs-20.csv) without changing its rows or order. It contai
 - 5 pairs for each goal from LFW and 5 pairs for each goal from CelebA;
 - original row IDs from the source subset.
 
-The CSV contains relative image paths, not image files. Contact Sanchit Gupta directly to request access to the matching aligned crops and provide the Google account email address to authorize. Do not post your email or data links in a public issue. Set `--dataset-root` to the directory that contains the `lfw_pairs/` and `celeba_pairs/` folders. Do not rename the crops or edit the sample CSV.
+The CSV contains relative image paths, not image files. Contact Sanchit Gupta through a private channel to request access to the matching aligned crops and provide the Google account email address to authorize. If you have no private contact method, open an issue asking how to contact the maintainer without including personal information. Do not post your email or data links in a public issue. Set `--dataset-root` to the directory that contains the `lfw_pairs/` and `celeba_pairs/` folders. Do not rename the crops or edit the sample CSV.
 
 ## Run the attacks
 
-Clone the public attack repository and install its requirements:
+First clone this learning repository and the attack repository into the same parent directory. Run these commands in a terminal (macOS or Linux):
 
 ```bash
+git clone https://github.com/cssanchit/face-verification-learning.git
 git clone https://github.com/cssanchit/face-recognition-transfer-attacks.git
 cd face-recognition-transfer-attacks
+git checkout 685b987b75fa1e6b68c2d8136ed2a795540aeec2
 python -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
 ```
 
-Then run the command below. Replace the two example paths with the actual locations of this assignment repository and the provided image folder.
+If you already cloned the learning repository, skip its clone command and note its location. Windows users can activate the environment with `.venv\Scripts\activate` in Command Prompt. The first run may need internet access to download model weights.
+
+Then run the command below. Replace the dataset path with your actual image folder. The sample path below assumes both repositories were cloned into the same parent directory. Quote paths that contain spaces.
 
 ```bash
 python experiments/generate_adversarial_examples.py \
-  --input-csv /path/to/face-verification-learning/milestones/pairs-20.csv \
+  --input-csv ../face-verification-learning/milestones/pairs-20.csv \
   --dataset-root /path/to/dataset_extractedfaces \
   --output-root outputs/facesm_student_20 \
   --attacker-model Facenet512 \
@@ -52,7 +56,7 @@ python experiments/generate_adversarial_examples.py \
   --source-lambda 0.20
 ```
 
-The runner writes a paths CSV and the generated images under `outputs/facesm_student_20/`. Keep these outputs so your run can be checked. Record the FaceSM repository commit, Python version, TensorFlow version, and exact command you used.
+The runner writes a paths CSV and the generated images under `outputs/facesm_student_20/`. Keep these outputs so your run can be checked. Use a new output directory for each rerun: existing similarity files may cause the evaluator to reuse earlier scores. Record the FaceSM repository commit, Python version, TensorFlow version, and exact command you used.
 
 ## Calculate similarities and breach rates
 
@@ -75,10 +79,10 @@ python paper/core/evaluate_attack_performance.py \
   --print-summary
 ```
 
-The evaluator creates `similarity_scores.csv` with clean and adversarial cosine similarities. Its `performance.csv` can be empty for these FaceSM labels; calculate the rates directly from the similarity file with the helper in this learning repository. From the FaceSM repository root, replace the first path with your learning repository location:
+The evaluator creates `similarity_scores.csv` with clean and adversarial cosine similarities. Its `performance.csv` can be empty for these FaceSM labels; calculate the rates directly from the similarity file with the helper in this learning repository. From the FaceSM repository root, run:
 
 ```bash
-python /path/to/face-verification-learning/milestones/summarize_scores.py \
+python ../face-verification-learning/milestones/summarize_scores.py \
   outputs/facesm_student_20/similarity_scores.csv
 ```
 
@@ -109,7 +113,7 @@ The reference evaluation uses Facenet512 for both attack generation and verifica
 Prepare one **2–3 page PDF** containing:
 
 1. Your breach rate for each of the four attacks, beside its reference rate.
-2. Generated and failed image counts for each attack.
+2. Generated and failed image counts for each attack. If generation stops early, record the error and counts; do not calculate a 20-pair rate from incomplete output.
 3. One example image per attack, with its row ID and pair goal.
 4. A short explanation of FaceSM and what this same-model evaluation can and cannot show.
 5. The attack repository commit, Python and TensorFlow versions, and exact command.

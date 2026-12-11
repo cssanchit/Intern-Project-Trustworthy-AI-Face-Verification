@@ -8,7 +8,7 @@ A self-paced, open learning project for understanding how face verification work
 2. [Milestone 2: Adversarial attacks and transfer](milestones/2-adversarial-attacks.md) · [Quiz 2](quizzes/2-adversarial-attacks.md)
 3. [Milestone 3: Reproduce four FaceSM attacks](milestones/3-facesm-reproduction.md)
 
-Complete each milestone and its quiz before moving on. The quizzes include answer explanations for self-checking; they do not record grades. Keep your notes and results in your own private workspace. You can complete the first two milestones without the project dataset.
+Complete Milestone 1 and Quiz 1, then Milestone 2 and Quiz 2, then Milestone 3. The quizzes include answer explanations for self-checking; they do not record grades. Keep your notes and results in your own private workspace. You can complete the first two milestones without the project dataset.
 
 ## Data access
 
@@ -16,4 +16,4 @@ Milestone 3 requires aligned face crops supplied separately. Contact Sanchit Gup
 
 ## Getting help
 
-For conceptual or code questions, open a GitHub issue without including private images, dataset links, credentials, or personal information. For dataset access, contact Sanchit directly rather than posting your email in an issue.
+For conceptual or code questions, open a GitHub issue without including private images, dataset links, credentials, or personal information. For dataset access, contact Sanchit through a private channel you already use; do not post your email in an issue. If you do not have a private contact method, open an issue asking how to contact the maintainer, without sharing personal details.
