@@ -36,6 +36,8 @@ For each method, report:
 
 The 20-pair experiment uses the same model for generation and evaluation. It is a small reproducibility check; it does not by itself measure transfer or prove that a method is generally better. If you also evaluate on a different victim model, identify that model, use its matching dataset thresholds, and compare all methods under the same protocol. Discuss a larger reference evaluation with the maintainer.
 
+Several reference attacks already breach 20 out of 20 pairs, so this sample cannot show a higher breach rate than those baselines. Do not change the sample or thresholds just to improve the result. A clear, reproducible implementation and an honest comparison are useful even when the new method does not score higher; discuss further evaluation with the maintainer.
+
 ## 4. Share your work for review
 
 Prepare a short report with the paper link, your implementation and adaptation, a results table, any failures, and the steps needed to repeat your work. Explain what the results show and their limits, including any cases where your method did not improve the matched baseline.

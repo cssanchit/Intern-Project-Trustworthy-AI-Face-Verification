@@ -41,7 +41,7 @@ source .venv/bin/activate
 pip install -r requirements.txt
 ```
 
-If you already cloned the learning repository, skip its clone command and note its location. Windows users can activate the environment with `.venv\Scripts\activate` in Command Prompt. The first run may need internet access to download model weights. If DeepFace cannot write to your home directory, choose a writable cache folder before running: `export DEEPFACE_HOME=/path/to/writable/cache` (on Windows Command Prompt use `set DEEPFACE_HOME=C:\path\to\writable\cache`).
+If you already cloned the learning repository, skip its clone command and note its location. The commands below use a Unix-style shell; Windows users can use Git Bash, including `source .venv/Scripts/activate` to activate the environment. The reference run used Python 3.12; dependencies in the attack repository are not pinned, so installation or results can vary. The first run may need internet access to download model weights. If DeepFace cannot write to your home directory, choose a writable cache folder before running: `export DEEPFACE_HOME=/path/to/writable/cache`.
 
 Then run the command below. Replace the dataset path with your actual image folder. The sample path below assumes both repositories were cloned into the same parent directory. Quote paths that contain spaces.
 
@@ -68,7 +68,8 @@ python ../face-verification-learning/milestones/evaluate_facenet512.py \
   --dataset-root /path/to/dataset_extractedfaces \
   --output-csv outputs/facesm_student_20/similarity_scores.csv
 python ../face-verification-learning/milestones/summarize_scores.py \
-  outputs/facesm_student_20/similarity_scores.csv
+  outputs/facesm_student_20/similarity_scores.csv \
+  --pairs-csv ../face-verification-learning/milestones/pairs-20.csv
 ```
 
 If a file is missing, check the dataset and output paths. If scores are missing, report the failure rather than treating missing values as breaches or successes. The helper requires all 20 rows for each attack.

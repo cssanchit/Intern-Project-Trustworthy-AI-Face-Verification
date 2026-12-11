@@ -8,11 +8,22 @@ THRESHOLDS = {'lfw_pairs': 0.306555, 'celeba_pairs': 0.293804}
 
 parser = argparse.ArgumentParser(description=__doc__)
 parser.add_argument('csv', help='Path to similarity_scores.csv')
+parser.add_argument('--pairs-csv', required=True, help='Original fixed 20-pair manifest')
 args = parser.parse_args()
 with open(args.csv, newline='', encoding='utf-8') as f:
     rows = list(csv.DictReader(f))
-if len(rows) != 20 or len({r['row_id'] for r in rows}) != 20:
-    raise SystemExit('Expected 20 distinct pair rows. Check the evaluator output.')
+with open(args.pairs_csv, newline='', encoding='utf-8') as f:
+    pairs = list(csv.DictReader(f))
+columns = ('row_id', 'img1', 'img2', 'dataset', 'attack_type')
+try:
+    if len(pairs) != 20 or len(rows) != 20 or len({r['row_id'] for r in pairs}) != 20 or len({r['row_id'] for r in rows}) != 20:
+        raise ValueError('Expected 20 distinct pair rows in each CSV')
+    expected = {tuple(row[c] for c in columns) for row in pairs}
+    actual = {tuple(row[c] for c in columns) for row in rows}
+    if actual != expected:
+        raise ValueError('Score rows do not match the supplied pair manifest')
+except (KeyError, ValueError) as exc:
+    raise SystemExit(f'Invalid pair data: {exc}') from exc
 for attack in ATTACKS:
     breaches, impacts = 0, []
     for row in rows:
