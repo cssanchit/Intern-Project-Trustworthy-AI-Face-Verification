@@ -1,44 +1,41 @@
-# Design, evaluate and contribute a new attack
+# Read a paper and contribute an attack
 
-## Goal
+## Your goal
 
-Choose an adversarial attack or transfer improvement that has not already been implemented in the [public face recognition attack repository](https://github.com/cssanchit/face-recognition-transfer-attacks), adapt it to face verification, and produce results the maintainers can reproduce. If the method and results pass review, the maintainers may accept the contribution into that repository.
+Choose a recent research paper, implement one attack or transfer-improvement method that is not already in our public repository, and evaluate it on the same face verification sample used in the previous step. Share your code and results for review. If the maintainers can verify the work and consider it suitable, they may include it in the [public attack repository](https://github.com/cssanchit/face-recognition-transfer-attacks).
 
-Complete the first three lessons and Quiz 2 before starting. Keep the approved face data, generated faces, private links and identity documents out of public issues and repositories.
+Complete the first three steps and Quiz 2 before starting.
 
-## 1. Choose a method
+## 1. Select a research paper
 
-1. Browse [TransferAttack](https://github.com/Trustworthy-AI-Group/TransferAttack) for ideas and read the original paper or source for a candidate method.
-2. Check the [public repository's attack catalog](https://github.com/cssanchit/face-recognition-transfer-attacks#attack-catalog), its [attack folders](https://github.com/cssanchit/face-recognition-transfer-attacks/tree/main/attacks), and the attack registry in `core/transfer_attack_core.py`. Previous students have already contributed many methods. Check aliases, variants and adaptations, not just the method name. A method described in a folder may be incomplete or not runnable; do not present it as a new contribution solely for that reason.
-3. Pick a method not already implemented there. Write its paper link, proposed attack name, main idea, why it may transfer, and what you checked. Explain any meaningful difference if it resembles an existing method.
-4. Open an issue in the [learning repository](https://github.com/cssanchit/face-verification-learning/issues) with your proposal and links. Do not include private data or credentials. The maintainer can flag duplication or feasibility concerns before you spend time implementing it. Continue reading and planning while waiting for feedback.
+1. Browse [TransferAttack](https://github.com/Trustworthy-AI-Group/TransferAttack) for research ideas. Choose a recent paper and read its method and experimental setup. The paper's original code, if available, can help you understand the method.
+2. Check the [public attack catalog](https://github.com/cssanchit/face-recognition-transfer-attacks#attack-catalog), its [attack folders](https://github.com/cssanchit/face-recognition-transfer-attacks/tree/main/attacks), and the attack registry in `core/transfer_attack_core.py`. Many methods have already been contributed by earlier students. Check related names and variants as well as the exact name. A documented but incomplete method is not automatically a new contribution.
+3. Choose a method that is not already implemented in the public repository. Write down the paper link, the method name, what it does, and which existing implementations you checked.
+4. Open an issue in the [learning repository](https://github.com/cssanchit/face-verification-learning/issues) describing your choice. The maintainer can identify overlap or suggest changes. You can continue reading and planning while waiting for feedback.
 
-## 2. Implement and document
+## 2. Implement the method
 
-Fork the public attack repository into your GitHub account and create a branch. Implement the method in the shared face verification pipeline, preserving existing attribution and following its contribution instructions. Explain how the original method was adapted from its source task, the loss direction for impersonation and dodging, perturbation norm and budget, image scaling, number of steps, any randomness, dependencies and configuration. FaceSM is an objective, not an attack; if you use it, state the objective and source weight separately from the attack method.
+Fork the public attack repository and create a branch for your work. Adapt the paper's method to the repository's face verification pipeline. Give credit to the paper authors and any code you use. Explain what you changed for face verification and any differences from the paper.
 
-First run a small smoke check on a few authorized pairs. Check that output files are created, inputs are in the expected range, and perturbations obey the stated budget in the correct scale. Record failures rather than silently dropping them. Do not publish the images or private paths.
+Start with a few approved image pairs. Check that the output files are created, the image range is correct, and the perturbations stay within the chosen budget. Record errors or failed pairs. Then run the full 20-pair sample from the previous step. If you use FaceSM, identify it as the **objective** and report its settings separately from the attack method.
 
-## 3. Produce comparable results
+## 3. Compare your results
 
-Start with the exact [20-pair reference sample](pairs-20.csv) used in the previous lesson. Use the same attacker, victim, preprocessing, dataset-specific thresholds, attack goals and FaceSM settings as the [reference run](reference-results.md), unless the method requires a different setting. Record every difference and explain why. Run your method and at least one existing attack with the **same configuration and pair set**; use the previous four reference rates as context, and report any fresh baseline run separately. The 20-pair figures are same-model results and cannot establish transfer.
+Use the [same 20 pairs](pairs-20.csv), Facenet512 attacker and evaluator, preprocessing, dataset thresholds, attack goals and objective settings as the [reference results](reference-results.md), when your method supports them. Record and explain any necessary differences.
 
-For each attack report:
+Run your method and at least one existing attack under the **same settings and on the same pairs**. The previous reference table is useful context; label your newly generated baseline results separately. For each method, report:
 
-- Total requested pairs, generated outputs, valid evaluated pairs and failures; explain missing or failed cases.
-- Breach counts and rates separately for impersonation and dodging, and for each dataset, as well as the overall result. Give numerators and denominators. Use `similarity >= threshold` for an impersonation breach and `similarity < threshold` for a dodging breach.
-- Mean impact using the formula in [Run face verification attacks](3-facesm-reproduction.md), and the perturbation norm and budget. Include the code to derive your numbers from the recorded scores.
-- Attacker and victim, pair list version, thresholds, image preprocessing, attack settings, objective, random seeds if applicable, runtime, software environment and exact commands.
+- The number of pairs requested, images generated, valid pairs evaluated and failures.
+- Breach counts and rates overall, separately for impersonation and dodging, and separately for LFW and CelebA. Include the number of pairs used in each rate.
+- Mean impact, perturbation norm and budget. Use the definitions in [Run face verification attacks](3-facesm-reproduction.md).
+- The repository commit, exact commands, software versions, model names, thresholds, objective, attack settings, any random seed and approximate runtime.
 
-If you want to claim **cross-model transfer**, evaluate the same generated examples on at least one different victim model using that victim's matching dataset thresholds. Report the attacker–victim pair and all settings, and compare methods under the same protocol. Do not call a same-model result transfer. Coordinate with the maintainer before using a larger reference set or proposing a broader benchmark; do not imply that 20 pairs establish general superiority.
+The 20-pair experiment uses the same model for generation and evaluation. It is a small reproducibility check; it does not by itself measure transfer or prove that a method is generally better. If you also evaluate on a different victim model, identify that model, use its matching dataset thresholds, and compare all methods under the same protocol. Discuss a larger reference evaluation with the maintainer.
 
-## 4. Submit for review
+## 4. Share your work for review
 
-Prepare a concise report and a reproducibility package:
+Prepare a short report with the paper link, your implementation and adaptation, a results table, any failures, and the steps needed to repeat your work. Explain what the results show and their limits, including any cases where your method did not improve the matched baseline.
 
-1. A table comparing your method with the matched baseline, with counts, rates, impact and failures, broken down as above. Describe strengths, limitations and any unexpected result; do not claim an improvement without a matched comparison.
-2. Source/paper attribution, a plain-language explanation of the method and face-verification adaptation, and a list of related methods already checked.
-3. Code, configuration, dependency versions, commit IDs and commands to regenerate and evaluate results. Provide non-sensitive aggregate tables and, where permitted, a paths or score manifest with private paths removed. Make raw data and any face images available **privately** only when the maintainer asks.
-4. Open a **draft pull request** from your fork to the public attack repository. Link your proposal issue and report, summarize the results and disclose limitations. Never include the dataset, generated faces, student IDs, tokens, or private links in the pull request.
+Open a **draft pull request** from your fork to the public attack repository. Link your proposal issue and report, and describe how to run your code. The maintainer will review the implementation, attribution and results, and independently check the work using the approved data. Respond to feedback and provide any requested files privately. Promising results do not guarantee acceptance; the maintainers decide whether to merge the contribution.
 
-The maintainer will inspect the method, check duplication and attribution, review the code, and independently reproduce the results with authorized data. Address review feedback and provide any requested private artifacts. A promising result is an invitation to review, not a guarantee of acceptance. The maintainers decide whether to merge the pull request into the public repository after verification.
+Keep face images, generated images, dataset links, identity documents, tokens and private file paths out of public issues and pull requests. Share any required private artifacts with the maintainer through the agreed private channel.
