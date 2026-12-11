@@ -140,6 +140,6 @@ Do not claim these results show cross-model transfer. Keep your report and outpu
 
 ## Step 8 · Complete Quiz 2
 
-After the experiment, submit [Quiz 2](https://docs.google.com/forms/d/e/1FAIpQLSeSWBl1HeDdkWwvs8TIl1lA24I8lNSqceGVCzDrSwj9FCK2rg/viewform). The form asks for an email address and records your response for the project maintainer.
+After the experiment, submit [Quiz 2](https://docs.google.com/forms/d/e/1FAIpQLSeSWBl1HeDdkWwvs8TIl1lA24I8lNSqceGVCzDrSwj9FCK2rg/viewform). Sign in to your Google account; its verified email is recorded with your response for the project maintainer.
 
 After Quiz 2, continue to [Read a paper and contribute an attack](4-contribute-an-attack.md).

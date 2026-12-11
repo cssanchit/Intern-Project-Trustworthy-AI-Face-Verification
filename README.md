@@ -53,7 +53,7 @@ Record observations and report any errors or incomplete work.
 
 You should be comfortable with basic Python and reading simple code. Steps 1 and 2 introduce the concepts and use a browser and Google Colab; a Google account and internet connection are needed for the worksheet and quizzes. Step 3 also needs Git, a local Python environment, enough disk space for dependencies and model weights, and approved access to the face crops. A GPU is not required, but the four-attack run can take substantial time on a CPU. Step 4 is an advanced research project: it requires reading a paper, adapting code, running experiments and working with GitHub. Ask for help when needed.
 
-Quiz 1 covers verification and FGSM; Quiz 2 covers the attack experiment and transfer. The Google Forms record responses and collect email addresses for the project maintainer; Quiz 1 uses a signed-in Google account and Quiz 2 asks you to enter an email address. Keep your worksheet, experiment report and outputs privately. The quizzes do not submit your reports automatically. If you are doing this as an internship, agree a private submission method and deadline with the maintainer.
+Quiz 1 covers verification and FGSM; Quiz 2 covers the attack experiment and transfer. Both Google Forms require sign-in and record your verified Google account email with your response for the project maintainer. Keep your worksheet, experiment report and outputs privately. The quizzes do not submit your reports automatically. If you are doing this as an internship, agree a private submission method and deadline with the maintainer.
 
 ## Getting help
 
