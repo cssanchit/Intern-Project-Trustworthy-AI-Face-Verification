@@ -24,4 +24,4 @@ Choose one answer for each question, then expand the answer key. This quiz is se
 
 </details>
 
-Return to [Milestone 2](../milestones/2-adversarial-attacks.md) or continue to [Milestone 3](../milestones/3-facesm-reproduction.md).
+Return to [Understand adversarial attacks](../milestones/2-adversarial-attacks.md) or continue to [Run face verification attacks](../milestones/3-facesm-reproduction.md).

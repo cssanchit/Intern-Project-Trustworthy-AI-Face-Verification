@@ -1,10 +1,10 @@
-# Milestone 3: Reproduce four FaceSM attacks
+# Run face verification attacks
 
 ## Goal
 
-Run four attacks that are already implemented in the public [FaceSM repository](https://github.com/cssanchit/face-recognition-transfer-attacks) on the same fixed 20 face pairs. Check whether your output matches the reference results in this repository.
+Run four existing adversarial attacks from the public [attack repository](https://github.com/cssanchit/face-recognition-transfer-attacks) on the same fixed 20 face pairs. Check whether your output matches the reference results in this repository.
 
-FaceSM combines mirror-fused face embeddings with a source-separation term. Read the overview in the public repository before running the experiment.
+The attacks use the FaceSM objective, which combines mirror-fused face embeddings with a source-separation term. FaceSM is an objective, and PGD, MI-FGSM, TI-FGSM and SI-NI-FGSM are the attack methods. Read the overview in the public repository before running the experiment.
 
 ## What to run
 

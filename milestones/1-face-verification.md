@@ -1,4 +1,4 @@
-# Milestone 1: How face verification works
+# Understand face verification
 
 **Goal:** Follow an image pair through a face verification system and explain its decision and errors. You do not need the dataset or a GPU. This lesson adapts the original internship Basics material into a self-contained guide.
 
@@ -7,6 +7,14 @@
 Face recognition uses a facial image to compare identities. In **verification (1:1)**, a person claims an identity and the system compares their image with that identity's reference. In **identification (1:N)**, the system searches among many enrolled identities. This project focuses on verification.
 
 A **genuine pair** contains two images of the same person. An **impostor pair** contains images of different people. These are ground-truth labels; a model's match decision can be wrong.
+
+### See the difference
+
+| Verification: one-to-one | Identification: one-to-many |
+|---|---|
+| ![A person verifies their identity with a phone](../assets/basics/verification.png) | ![A search compares a face against a database](../assets/basics/identification.png) |
+
+*Illustrations from the original Basics material; illustration credit shown in the images: Natasha Hanacek/NIST.*
 
 ## 2. From images to a decision
 
@@ -21,9 +29,25 @@ image A → detect → align/crop → embedding A ┐
 image B → detect → align/crop → embedding B ┘
 ```
 
+![Face detection, alignment, embedding, comparison and thresholding](../assets/basics/verification-pipeline.png)
+
+*The original Basics diagram shows each stage. Its formula uses a distance notation; in the examples below we use cosine similarity, so higher values mean a closer match.*
+
 For `t = 0.40`, scores 0.39, 0.40 and 0.70 produce **reject, accept, accept**. Equality is accepted because the rule uses `>=`. A threshold is a decision setting, not an inherent guarantee of identity. Lighting, pose, occlusion and image quality can affect scores.
 
-## 3. Measure mistakes
+## 3. Read score distributions
+
+A model produces many scores across a dataset. The genuine and impostor distributions can overlap: an unusual genuine pair may score low, and a similar-looking impostor pair may score high. A threshold turns each score into a decision, so its position controls the trade-off between the two error types.
+
+![Illustrative distribution of genuine-pair similarities](../assets/basics/genuine-scores.png)
+
+*Example genuine-pair scores from the original Basics material; these are illustrative data, not universal cutoffs.*
+
+![Illustrative overlap between genuine and impostor scores](../assets/basics/impostor-scores.png)
+
+*The overlapping regions show why no threshold necessarily separates every pair.*
+
+## 4. Measure mistakes
 
 A **false accept** occurs when an impostor pair is accepted; a **false reject** occurs when a genuine pair is rejected. For a specified dataset and threshold:
 
@@ -33,12 +57,20 @@ A **false accept** occurs when an impostor pair is accepted; a **false reject** 
 
 Example: among 100 impostor pairs, 2 are accepted, so FAR is 2%. Among 80 genuine pairs, 76 are accepted, so GAR is 95% and FNMR is 5%. A higher similarity threshold generally reduces false accepts and increases false rejects; actual rates depend on the scores. Compare models only with a clearly specified dataset, threshold selection procedure and operating point. Check performance across datasets rather than assuming one dataset represents every condition.
 
-## 4. Practice and checkpoint
+![Illustration of false acceptance rate](../assets/basics/far.png)
+
+*FAR measures the fraction of impostor comparisons that are incorrectly accepted.*
+
+![Illustration of genuine acceptance rate](../assets/basics/gar.png)
+
+*GAR measures the fraction of genuine comparisons accepted. These charts illustrate a particular model and dataset.*
+
+## 5. Practice and checkpoint
 
 1. Draw the pipeline above and explain what each stage outputs.
 2. Make up one genuine and one impostor pair without using real images. For threshold 0.40, label genuine scores 0.38 and 0.60 and impostor scores 0.30 and 0.50 as correct or incorrect decisions.
 3. Using the four decisions, calculate FAR, GAR and FNMR. Explain what happens to each pair if the threshold changes to 0.55.
 4. In a short paragraph explain one cause of error and why a single score is not proof of identity.
-5. Complete [Quiz 1](../quizzes/1-face-verification.md); use its explanations to correct your notes. Continue to [Milestone 2](2-adversarial-attacks.md).
+5. Complete [Quiz 1](../quizzes/1-face-verification.md); use its explanations to correct your notes. Continue to [Understand adversarial attacks](2-adversarial-attacks.md).
 
 **Checkpoint:** At 0.40 the example has one false reject and one false accept, so FAR, GAR and FNMR are each 50%. At 0.55, 0.60 is accepted and the other three scores are rejected.

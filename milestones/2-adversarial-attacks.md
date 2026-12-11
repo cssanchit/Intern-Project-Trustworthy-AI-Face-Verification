@@ -1,4 +1,4 @@
-# Milestone 2: Learn FGSM and adversarial attacks
+# Understand adversarial attacks
 
 **Goal:** Understand how an adversarial example is constructed, run a small numerical FGSM exercise, and connect it to face verification. This milestone needs Python 3 but no dataset, model download or GPU.
 
@@ -50,6 +50,14 @@ The attacker modifies the source image, and the reference remains fixed. Evaluat
 
 FaceSM combines mirror-fused embeddings and source separation. Read the overview in the [attack repository](https://github.com/cssanchit/face-recognition-transfer-attacks): mirror fusion combines the original and horizontally flipped views; source separation adds a term involving the original source embedding. Milestone 3 uses existing FaceSM implementations rather than asking you to reimplement them.
 
+![Illustration of dodging and impersonation](../assets/basics/attack-goals.png)
+
+*The original Basics illustration contrasts dodging and impersonation. A specific experiment must define the source, reference and matching threshold.*
+
+![Illustration of a transfer attack from a source model to a different target model](../assets/basics/transfer-attack.png)
+
+*Transfer illustration from the original Basics material: an example is generated on a source model and evaluated on another model.*
+
 ## 5. Practical worksheet
 
 Complete the [FGSM practical worksheet](fgsm-worksheet.md) using the TensorFlow tutorial. You will run a real pretrained classifier, compare four epsilon values, and record the perturbation norms.
@@ -60,6 +68,6 @@ Complete the [FGSM practical worksheet](fgsm-worksheet.md) using the TensorFlow 
 2. Explain why clipping is needed and why the perturbation budget must specify the pixel scale.
 3. Draw source → surrogate → perturbed source → victim comparison with a fixed reference. Explain same-model versus cross-model evaluation.
 4. Explain impersonation and dodging using the threshold rule, then describe mirror fusion and source separation in your own words.
-5. Complete [Quiz 2](../quizzes/2-adversarial-attacks.md), review its explanations, and continue to [Milestone 3](3-facesm-reproduction.md).
+5. Complete [Quiz 2](../quizzes/2-adversarial-attacks.md), review its explanations, and continue to [Run face verification attacks](3-facesm-reproduction.md).
 
 **Checkpoint:** With epsilon 0.02, the output is `[0.22, 0.78, 1.0]` and the maximum change is 0.02.

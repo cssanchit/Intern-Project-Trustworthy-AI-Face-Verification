@@ -4,7 +4,7 @@
 
 ## Before you start
 
-Read [Milestone 2](2-adversarial-attacks.md), then open the [TensorFlow FGSM tutorial](https://www.tensorflow.org/tutorials/generative/adversarial_fgsm). Select **Run in Google Colab**, sign in if needed, and save your own copy. A CPU runtime is sufficient. The tutorial downloads the pretrained MobileNetV2 model, its class labels, and a sample image, so internet access is needed. Run the cells in order and record any errors.
+Read [Understand adversarial attacks](2-adversarial-attacks.md), then open the [TensorFlow FGSM tutorial](https://www.tensorflow.org/tutorials/generative/adversarial_fgsm). Select **Run in Google Colab**, sign in if needed, and save your own copy. A CPU runtime is sufficient. The tutorial downloads the pretrained MobileNetV2 model, its class labels, and a sample image, so internet access is needed. Run the cells in order and record any errors.
 
 ## Your tasks
 
@@ -37,4 +37,4 @@ L∞ is the largest absolute component change; L2 is the Euclidean norm across a
 
 Save your executed notebook or a viewable Colab link and a **1–2 page PDF** containing the table, images, explanation, environment details (Python and TensorFlow versions), and sources. Keep your files private unless you choose to share them with the maintainer. Do not include private face images or dataset links in a public issue or pull request.
 
-Return to [Milestone 2](2-adversarial-attacks.md) and complete [Quiz 2](../quizzes/2-adversarial-attacks.md).
+Return to [Understand adversarial attacks](2-adversarial-attacks.md) and complete [Quiz 2](../quizzes/2-adversarial-attacks.md).

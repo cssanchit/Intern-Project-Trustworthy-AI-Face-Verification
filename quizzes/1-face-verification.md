@@ -22,4 +22,4 @@ Choose one answer for each question, then expand the answer key and explain any 
 
 </details>
 
-Return to [Milestone 1](../milestones/1-face-verification.md) or continue to [Milestone 2](../milestones/2-adversarial-attacks.md).
+Return to [Understand face verification](../milestones/1-face-verification.md) or continue to [Understand adversarial attacks](../milestones/2-adversarial-attacks.md).

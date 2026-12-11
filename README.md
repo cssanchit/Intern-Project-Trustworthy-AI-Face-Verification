@@ -1,18 +1,18 @@
 # Face verification and adversarial attacks
 
-A self-paced, open learning project for understanding how face verification works and how adversarial perturbations can affect it. Start with the fundamentals, then reproduce a small FaceSM experiment.
+A self-paced, open learning project for understanding how face verification works and how adversarial perturbations can affect it. Start with face verification, learn how adversarial attacks work, then run a small face verification attack experiment.
 
 ## Learning path
 
-1. [Milestone 1: Face verification fundamentals](milestones/1-face-verification.md) · [Quiz 1](quizzes/1-face-verification.md)
-2. [Milestone 2: Adversarial attacks and transfer](milestones/2-adversarial-attacks.md) · [Quiz 2](quizzes/2-adversarial-attacks.md)
-3. [Milestone 3: Reproduce four FaceSM attacks](milestones/3-facesm-reproduction.md)
+1. [1. Understand face verification](milestones/1-face-verification.md) · [Quiz 1](quizzes/1-face-verification.md)
+2. [2. Understand adversarial attacks](milestones/2-adversarial-attacks.md) · [Quiz 2](quizzes/2-adversarial-attacks.md)
+3. [3. Run face verification attacks](milestones/3-facesm-reproduction.md)
 
-Complete Milestone 1 and Quiz 1, then Milestone 2 and Quiz 2, then Milestone 3. The quizzes include answer explanations for self-checking; they do not record grades. Keep your notes and results in your own private workspace. You can complete the first two milestones without the project dataset.
+Follow the three lessons in order and complete each quiz after its lesson. The quizzes include answer explanations for self-checking; they do not record grades. Keep your notes and results in your own private workspace. You can complete the first two milestones without the project dataset.
 
 ## Data access
 
-Milestone 3 requires aligned face crops supplied separately. Contact Sanchit Gupta directly to request access, and provide the Google account email address you want authorized. Access is granted individually; no public dataset link is included here. Do not publish the data, generated face images, or private links in a public repository. Use the data only within the terms communicated with access.
+The final lesson requires aligned face crops supplied separately. Contact Sanchit Gupta directly to request access, and provide the Google account email address you want authorized. Access is granted individually; no public dataset link is included here. Do not publish the data, generated face images, or private links in a public repository. Use the data only within the terms communicated with access.
 
 ## Getting help
 

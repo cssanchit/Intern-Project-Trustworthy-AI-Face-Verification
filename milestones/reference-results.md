@@ -11,7 +11,7 @@ These are the instructor's results for the exact sample in [`pairs-20.csv`](pair
 | TI-FGSM | 19 / 20 | 95% | 0.867073 |
 | SI-NI-FGSM | 20 / 20 | 100% | 0.995613 |
 
-The breach rule and impact formula are defined in [Milestone 3](3-facesm-reproduction.md). Rates are computed over all 20 pairs, with the dataset-specific thresholds listed there.
+The breach rule and impact formula are defined in [Run face verification attacks](3-facesm-reproduction.md). Rates are computed over all 20 pairs, with the dataset-specific thresholds listed there.
 
 ## Reference run details
 
@@ -23,7 +23,7 @@ The breach rule and impact formula are defined in [Milestone 3](3-facesm-reprodu
 - Environment: Python 3.12.14, TensorFlow 2.22.0, DeepFace 0.0.106, pandas 3.1.2
 - Generated count: 20 images per attack; no generation failures
 
-The exact generation command is in [Milestone 3](3-facesm-reproduction.md). Small differences are possible across runs and software or hardware environments, especially for randomized initialization. Treat these numbers as a reproducibility reference for this fixed subset, not as guaranteed identical outputs.
+The exact generation command is in [Run face verification attacks](3-facesm-reproduction.md). Small differences are possible across runs and software or hardware environments, especially for randomized initialization. Treat these numbers as a reproducibility reference for this fixed subset, not as guaranteed identical outputs.
 
 ## Scope
 
