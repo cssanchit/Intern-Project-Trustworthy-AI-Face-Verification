@@ -8,17 +8,58 @@ A model can change its decision when its input is deliberately modified. An **ad
 
 A **white-box** attacker has access to the model and gradients. A **black-box** attacker has restricted access. A transfer attack uses a surrogate model to generate examples and then evaluates them on a different victim. A query-based attack instead uses responses from the target to guide its changes; SimBA is one example. Access assumptions must be stated when interpreting results.
 
-## 2. FGSM, one step at a time
+## 2. FGSM: use backpropagation to change the image
 
-The Fast Gradient Sign Method (FGSM) uses the gradient of a loss with respect to the input. In a common **untargeted classification** formulation, it increases the loss for the true label:
+### Start with familiar model training
+
+Imagine a classifier that should recognize a dog. It receives an image, produces a prediction, and a **loss function** measures how different that prediction is from the correct label. During training, backpropagation computes how the loss changes with each model weight. An optimizer uses those gradients to adjust the weights, usually to **reduce** the loss. The training image is treated as fixed.
+
+```text
+Training: image → model → prediction → loss
+                       ← backpropagation ←
+          keep image fixed; update model weights to reduce loss
+```
+
+### Now keep the model fixed and ask about the input
+
+With FGSM, the trained model's weights stay fixed. We run the image through the model and use backpropagation to calculate the gradient of the loss **with respect to the input image**. This gradient tells us how a small increase or decrease in each input component would locally affect the loss. We use it to change the image, not to train the model.
+
+```text
+FGSM:     image → fixed model → prediction → loss
+             ← backpropagate to the input ←
+          keep weights fixed; change image to increase loss
+```
+
+An image is a grid of pixels; a colour pixel typically has red, green and blue components. The input gradient has a value for each of these components. For an **untargeted classification** example, we want to increase the loss for the correct label. If a component's gradient is positive, increasing that component locally increases the loss; if it is negative, decreasing the component locally increases the loss. A zero gradient gives no step for that component. These are local directions, not a guarantee that the model's final prediction will change.
+
+### How much may a pixel change?
+
+We do not want to change the image without a limit. **Epsilon** (`ε`) sets the maximum allowed absolute change for each pixel component, measured on the model's input scale. This is an **L∞ (L-infinity) budget**. FGSM takes the *sign* of each gradient value, keeping only `+1`, `−1`, or `0`, and takes one step of size `ε` in that direction. It uses the direction, not the gradient's magnitude.
+
+There are two distinct limits:
+
+1. **Perturbation budget:** each component of the adversarial image must stay within `ε` of its original value.
+2. **Valid input range:** the final component must also stay in the model's allowed range. For an image scaled to `[0, 1]`, clip a value above 1 to 1 and a value below 0 to 0. This can make the actual change smaller than `ε`.
+
+For example, if a component starts at `0.99`, its gradient is positive, and `ε = 0.05`, the proposed value is `1.04`. Clipping produces `1.00`, so the actual change is `0.01`. The other components still have their own maximum change of `0.05`.
+
+### Put the steps together
+
+1. Choose an image and its correct label; keep the trained model's weights fixed.
+2. Run a forward pass and calculate the classification loss.
+3. Backpropagate to find the gradient of the loss with respect to the input image.
+4. Add `ε × sign(gradient)` to the original image, then clip to the valid input range.
+5. Run the changed image through the model and compare its prediction with the original. Report what happened, even if the prediction did not change.
+
+For input values in `[0, 1]`, the untargeted classification step is:
 
 ```text
 x_adv = clip(x + epsilon * sign(gradient_x loss(model(x), true_label)), 0, 1)
 ```
 
-Here `x` is an image with pixels in `[0,1]`; the gradient tells us which direction changes the loss locally; `sign` keeps only each component's positive or negative direction; and `epsilon` controls the largest permitted change per pixel in the L-infinity norm. Clipping keeps pixel values valid. FGSM takes one gradient step; iterative methods such as PGD use multiple steps and enforce a perturbation constraint. A different input scale requires a correspondingly scaled epsilon.
+`x` is the original image and `x_adv` is the resulting image. This formula takes **one** step; iterative methods such as PGD take several steps and enforce a perturbation budget. Always state the input scale: the same numeric epsilon has a different meaning in `[0, 1]` and `[-1, 1]`. The TensorFlow worksheet uses `[-1, 1]`.
 
-**Targeted** attacks aim for a specific target and must use a loss direction consistent with that objective. Do not assume the plus sign above applies to every objective. Face verification uses similarity scores and thresholds, not a fixed classification label, so it needs a verification-specific objective and evaluation.
+A **targeted** attack aims for a particular outcome, so its loss and direction must match that goal; do not assume the plus sign above applies to every objective. Face verification compares embeddings and thresholds rather than assigning a fixed classification label, so its attack objective and evaluation differ from this example.
 
 ## 3. Work through a numerical example
 
