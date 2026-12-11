@@ -21,7 +21,7 @@ Start with a few approved image pairs. Check that the output files are created, 
 
 ## 3. Compare your results
 
-Use the [same 20 pairs](pairs-20.csv), Facenet512 attacker and evaluator, preprocessing, dataset thresholds, attack goals and objective settings as the [reference results](reference-results.md), when your method supports them. Record and explain any necessary differences.
+Use the same 20 pairs from the private dataset package in [the previous lesson](3-facesm-reproduction.md), Facenet512 attacker and evaluator, preprocessing, dataset thresholds, attack goals and objective settings as the [reference results](reference-results.md), when your method supports them. Record and explain any necessary differences.
 
 Run your method and at least one existing attack under the **same settings and on the same pairs**. Use a separate output directory for each run. The previous reference table is useful context; label your newly generated baseline results separately.
 
@@ -30,13 +30,13 @@ The previous lesson's evaluation and summary helpers are written for its four na
 For each method, report:
 
 - The number of pairs requested, images generated, valid pairs evaluated and failures.
-- Breach counts and rates overall, separately for impersonation and dodging, and separately for LFW and CelebA. Include the number of pairs used in each rate.
+- Breach counts and rates overall, separately for impersonation and dodging, and separately for LFW and VGGFace2. Include the number of pairs used in each rate.
 - Mean impact, perturbation norm and budget. Use the definitions in [Run face verification attacks](3-facesm-reproduction.md).
 - The repository commit, exact commands, software versions, model names, thresholds, objective, attack settings, any random seed and approximate runtime.
 
 The 20-pair experiment uses the same model for generation and evaluation. It is a small reproducibility check; it does not by itself measure transfer or prove that a method is generally better. If you also evaluate on a different victim model, identify that model, use its matching dataset thresholds, and compare all methods under the same protocol. Discuss a larger reference evaluation with the maintainer.
 
-Several reference attacks already breach 20 out of 20 pairs, so this sample cannot show a higher breach rate than those baselines. Do not change the sample or thresholds just to improve the result. A clear, reproducible implementation and an honest comparison are useful even when the new method does not score higher; discuss further evaluation with the maintainer.
+This small sample cannot establish that a method is generally better. Do not change the sample or thresholds just to improve the result. A clear, reproducible implementation and an honest comparison are useful even when the new method does not score higher; discuss further evaluation with the maintainer.
 
 ## 4. Share your work for review
 

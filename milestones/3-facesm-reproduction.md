@@ -30,23 +30,24 @@ Use **Facenet512** as the attacker for all four. Set `source_lambda` to **0.20**
 
 ## Step 2 · Request data and locate the pairs
 
-Use [`pairs-20.csv`](pairs-20.csv) without changing its rows or order. It contains:
+The private dataset package contains `pairs-20.csv`. Use it without changing its rows or order. It contains:
 
 - 10 impersonation pairs and 10 dodging pairs;
-- 5 pairs for each goal from LFW and 5 pairs for each goal from CelebA;
-- original row IDs from the source subset.
+- 5 pairs for each goal from LFW and 5 pairs for each goal from VGGFace2;
+- a unique row ID for each pair.
 
-The CSV contains relative image paths, not image files. When you are ready for this exercise, submit the [dataset access request form](https://docs.google.com/forms/d/e/1FAIpQLSc5sfjMsdYsk49NxrbC8xC6zwHEvJ2hbbWVI9p9HXYiNR5E1g/viewform). Provide your name, institution, the Google account email to authorize, and a student ID image or PDF. You may cover sensitive numbers not needed to verify student status. Google sign-in is required for the upload. The maintainer will review your request and contact you; submitting the form does not grant access automatically. Access depends on applicable dataset terms and any required permissions. If sharing the prepared face crops is not permitted, ask the maintainer for an approved way to obtain the data. Do not post personal details or dataset links in a public issue. Set `--dataset-root` to the directory that contains the `lfw_pairs/` and `celeba_pairs/` folders. Do not rename the crops or edit the sample CSV.
+The CSV contains relative image paths, not image files. When you are ready for this exercise, submit the [dataset access request form](https://docs.google.com/forms/d/e/1FAIpQLSc5sfjMsdYsk49NxrbC8xC6zwHEvJ2hbbWVI9p9HXYiNR5E1g/viewform). Provide your name, institution, the Google account email to authorize, and a student ID image or PDF. You may cover sensitive numbers not needed to verify student status. Google sign-in is required for the upload. The maintainer will review your request and contact you; submitting the form does not grant access automatically. If approved, download `LFW-VGGFace2-20-pairs-with-manifest.zip` from the private Drive link provided by the maintainer and extract it. Access depends on applicable dataset terms and any required permissions. LFW and VGGFace2 contain third-party images; a copy of the data is not itself permission to redistribute it. The maintainer must verify the applicable source terms and rights before sharing any crops. If sharing the prepared face crops is not permitted, ask the maintainer for an approved way to obtain the data. Do not post personal details or dataset links in a public issue. Set `--dataset-root` to the directory that contains the `lfw_pairs/` and `vggface2_pairs/` folders. Do not rename the crops or edit the sample CSV.
 
 After approval and confirmation that the data may be shared with you, follow the maintainer’s private instructions to obtain and extract the data. Check that your folder has this structure (the actual parent path can be different):
 
 ```text
+pairs-20.csv
 dataset_extractedfaces/
 ├── lfw_pairs/
-└── celeba_pairs/
+└── vggface2_pairs/
 ```
 
-The CSV tells the runner which source and reference images to use; it does not contain the images. Keep the downloaded dataset private.
+The CSV tells the runner which source and reference images to use; it does not contain the images. Keep the CSV and downloaded dataset private. In the commands below, replace `/path/to/pairs-20.csv` with the actual path to this extracted file.
 
 ## Step 3 · Set up the repositories
 
@@ -72,7 +73,7 @@ Run the command below. The sample path below assumes both repositories were clon
 
 ```bash
 python experiments/generate_adversarial_examples.py \
-  --input-csv ../Intern-Project-Trustworthy-AI-Face-Verification/milestones/pairs-20.csv \
+  --input-csv "/path/to/pairs-20.csv" \
   --dataset-root "/path/to/dataset_extractedfaces" \
   --output-root outputs/facesm_student_20 \
   --attacker-model Facenet512 \
@@ -96,7 +97,7 @@ python ../Intern-Project-Trustworthy-AI-Face-Verification/milestones/evaluate_fa
   --output-csv outputs/facesm_student_20/similarity_scores.csv
 python ../Intern-Project-Trustworthy-AI-Face-Verification/milestones/summarize_scores.py \
   outputs/facesm_student_20/similarity_scores.csv \
-  --pairs-csv ../Intern-Project-Trustworthy-AI-Face-Verification/milestones/pairs-20.csv
+  --pairs-csv "/path/to/pairs-20.csv"
 ```
 
 If a file is missing, check the dataset and output paths. If scores are missing, report the failure rather than treating missing values as breaches or successes. The helper requires all 20 rows for each attack.
@@ -110,7 +111,7 @@ Use the matching Facenet512 thresholds from the FaceSM repository `paper/core/ve
 | Dataset | Threshold |
 |---|---:|
 | LFW (`lfw_pairs`) | 0.306555 |
-| CelebA (`celeba_pairs`) | 0.293804 |
+| VGGFace2 (`vggface2_pairs`) | 0.357620 |
 
 For each pair and attack, compare the adversarial similarity to that pair's dataset threshold:
 

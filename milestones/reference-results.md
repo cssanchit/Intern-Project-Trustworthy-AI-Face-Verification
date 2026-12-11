@@ -1,17 +1,17 @@
 # FaceSM 20-pair reference results
 
-These are the instructor's results for the exact sample in [`pairs-20.csv`](pairs-20.csv). The run generated new adversarial images from the original face crops; it did not reuse images from an earlier run.
+These are the instructor's results for the exact sample in the private `pairs-20.csv` provided with the dataset. The run generated new adversarial images from the original face crops; it did not reuse images from an earlier run.
 
 ## Results
 
 | Attack | Breaches | Breach rate | Mean impact |
 |---|---:|---:|---:|
-| PGD | 20 / 20 | 100% | 0.990871 |
-| MI-FGSM | 20 / 20 | 100% | 0.953705 |
-| TI-FGSM | 19 / 20 | 95% | 0.867073 |
-| SI-NI-FGSM | 20 / 20 | 100% | 0.995613 |
+| PGD | 20 / 20 | 100% | 0.984410 |
+| MI-FGSM | 20 / 20 | 100% | 0.950280 |
+| TI-FGSM | 20 / 20 | 100% | 0.846235 |
+| SI-NI-FGSM | 20 / 20 | 100% | 1.002258 |
 
-The breach rule and impact formula are defined in [Run face verification attacks](3-facesm-reproduction.md). Rates are computed over all 20 pairs, with the dataset-specific thresholds listed there.
+The breach rule and impact formula are defined in [Run face verification attacks](3-facesm-reproduction.md). Rates are computed over all 20 pairs (10 LFW and 10 VGGFace2), with the dataset-specific thresholds listed there. Per-pair scores and image filenames are kept private.
 
 ## Reference run details
 
@@ -22,6 +22,7 @@ The breach rule and impact formula are defined in [Run face verification attacks
 - Attack settings: public runner defaults; epsilon `0.062`, 5 iterations
 - Environment: Python 3.12.14, TensorFlow 2.22.0, DeepFace 0.0.106, pandas 3.1.2
 - Generated count: 20 images per attack; no generation failures
+- The saved 8-bit PNG images had a maximum observed L∞ perturbation of approximately `0.062745` on the model input scale; pixel quantization can move the saved value slightly above the configured `0.062` budget. This is measured after saving, not a guarantee of strict budget compliance.
 
 The exact generation command is in [Run face verification attacks](3-facesm-reproduction.md). Small differences are possible across runs and software or hardware environments, especially for randomized initialization. Treat these numbers as a reproducibility reference for this fixed subset, not as guaranteed identical outputs.
 

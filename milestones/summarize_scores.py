@@ -4,7 +4,7 @@ import argparse
 import csv
 
 ATTACKS = ('PGD', 'MI_FGSM', 'TI_FGSM', 'SI_NI_FGSM')
-THRESHOLDS = {'lfw_pairs': 0.306555, 'celeba_pairs': 0.293804}
+THRESHOLDS = {'lfw_pairs': 0.306555, 'vggface2_pairs': 0.357620}
 
 parser = argparse.ArgumentParser(description=__doc__)
 parser.add_argument('csv', help='Path to similarity_scores.csv')
