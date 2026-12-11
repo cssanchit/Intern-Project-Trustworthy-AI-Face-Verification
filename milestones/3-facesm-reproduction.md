@@ -53,7 +53,7 @@ The CSV tells the runner which source and reference images to use; it does not c
 First clone this learning repository and the attack repository into the same parent directory. Run these commands in a terminal (macOS or Linux):
 
 ```bash
-git clone https://github.com/cssanchit/face-verification-learning.git
+git clone https://github.com/cssanchit/Intern-Project.git
 git clone https://github.com/cssanchit/face-recognition-transfer-attacks.git
 cd face-recognition-transfer-attacks
 git checkout 685b987b75fa1e6b68c2d8136ed2a795540aeec2
@@ -72,7 +72,7 @@ Run the command below. The sample path below assumes both repositories were clon
 
 ```bash
 python experiments/generate_adversarial_examples.py \
-  --input-csv ../face-verification-learning/milestones/pairs-20.csv \
+  --input-csv ../Intern-Project/milestones/pairs-20.csv \
   --dataset-root "/path/to/dataset_extractedfaces" \
   --output-root outputs/facesm_student_20 \
   --attacker-model Facenet512 \
@@ -90,13 +90,13 @@ The runner writes generated images under `outputs/facesm_student_20/` as it runs
 From the FaceSM repository root, use the learning repository's Facenet512 evaluator. Replace the dataset path with your actual image folder. The evaluator uses ordinary Facenet512 cosine similarity and the same image preprocessing as the reference run.
 
 ```bash
-python ../face-verification-learning/milestones/evaluate_facenet512.py \
+python ../Intern-Project/milestones/evaluate_facenet512.py \
   --input-csv outputs/facesm_student_20/Facenet512_facesm_adv_paths.csv \
   --dataset-root "/path/to/dataset_extractedfaces" \
   --output-csv outputs/facesm_student_20/similarity_scores.csv
-python ../face-verification-learning/milestones/summarize_scores.py \
+python ../Intern-Project/milestones/summarize_scores.py \
   outputs/facesm_student_20/similarity_scores.csv \
-  --pairs-csv ../face-verification-learning/milestones/pairs-20.csv
+  --pairs-csv ../Intern-Project/milestones/pairs-20.csv
 ```
 
 If a file is missing, check the dataset and output paths. If scores are missing, report the failure rather than treating missing values as breaches or successes. The helper requires all 20 rows for each attack.
