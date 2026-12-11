@@ -1,21 +1,61 @@
-# Milestone 2: Understand adversarial attacks
+# Milestone 2: Learn FGSM and adversarial attacks
 
-**Goal:** Explain attack goals, perturbations and transfer, and distinguish an attack result from a model evaluation. No dataset or GPU is required.
+**Goal:** Understand how an adversarial example is constructed, run a small numerical FGSM exercise, and connect it to face verification. This milestone needs Python 3 but no dataset, model download or GPU.
 
-## Learn
+## 1. What is an adversarial example?
 
-An adversarial example is an input deliberately modified to affect a model's output. A perturbation budget limits how much the input may change; the meaning of the budget depends on the image scale and norm. In face verification, an impersonation attack attempts to make different identities match. A dodging attack attempts to make two images of the same identity fail to match.
+A model can change its decision when its input is deliberately modified. An **adversarial example** is an input plus an intentionally chosen perturbation. A small numerical change is not automatically imperceptible to every person; visibility depends on the image, scale and perturbation.
 
-A surrogate is the model used to generate an attack. A victim is the model used to evaluate it. When the victim is different and has not been used for attack generation, a successful attack can demonstrate cross-model transfer. Testing on the same model measures a different setting.
+A **white-box** attacker has access to the model and gradients. A **black-box** attacker has restricted access. A transfer attack uses a surrogate model to generate examples and then evaluates them on a different victim. A query-based attack instead uses responses from the target to guide its changes. Access assumptions must be stated when interpreting results.
 
-FaceSM combines mirror-fused embeddings with a source-separation term. The [attack code repository](https://github.com/cssanchit/face-recognition-transfer-attacks) contains the existing implementations used in the next milestone.
+## 2. FGSM, one step at a time
 
-## Do
+The Fast Gradient Sign Method (FGSM) uses the gradient of a loss with respect to the input. In a common **untargeted classification** formulation, it increases the loss for the true label:
 
-1. Describe impersonation and dodging using the threshold rule from Milestone 1. State which side of the threshold counts as a breach for each goal.
-2. Draw an attack pipeline showing a source image, reference image, surrogate, perturbation and victim. Label which image is modified.
-3. Explain the difference between same-model evaluation and cross-model transfer. Explain why a high same-model breach rate alone cannot establish transfer.
-4. Read the FaceSM overview in the linked repository. Explain mirror fusion and source separation in two or three sentences each.
-5. Write a one-page summary and complete [Quiz 2](../quizzes/2-adversarial-attacks.md). Review its explanations before continuing.
+```text
+x_adv = clip(x + epsilon * sign(gradient_x loss(model(x), true_label)), 0, 1)
+```
 
-**Done when:** Your explanations distinguish the two attack goals, the two evaluation settings and the role of the perturbation budget.
+Here `x` is an image with pixels in `[0,1]`; the gradient tells us which direction changes the loss locally; `sign` keeps only each component's positive or negative direction; and `epsilon` controls the largest permitted change per pixel in the L-infinity norm. Clipping keeps pixel values valid. FGSM takes one gradient step; iterative methods such as PGD use multiple steps and enforce a perturbation constraint. A different input scale requires a correspondingly scaled epsilon.
+
+**Targeted** attacks aim for a specific target and must use a loss direction consistent with that objective. Do not assume the plus sign above applies to every objective. Face verification uses similarity scores and thresholds, not a fixed classification label, so it needs a verification-specific objective and evaluation.
+
+## 3. Work through a numerical example
+
+Suppose `x = [0.20, 0.80, 0.99]`, the input gradient is `[2.0, -0.5, 3.0]`, and `epsilon = 0.05`. Its sign is `[1, -1, 1]`. Add the signed step to obtain `[0.25, 0.75, 1.04]`; clip to `[0,1]` to get **`[0.25, 0.75, 1.00]`**. The largest absolute change is 0.05. This illustrates the arithmetic; the numbers are not a face model or proof of an attack.
+
+Run the example:
+
+```bash
+python - <<'PY'
+x = [0.20, 0.80, 0.99]
+gradient = [2.0, -0.5, 3.0]
+epsilon = 0.05
+adv = [min(1.0, max(0.0, a + epsilon * (1 if g > 0 else -1 if g < 0 else 0))) for a, g in zip(x, gradient)]
+print('adversarial:', [round(v, 2) for v in adv])
+print('maximum change:', round(max(abs(a-b) for a, b in zip(x, adv)), 2))
+PY
+```
+
+Expected: `adversarial: [0.25, 0.75, 1.0]` and `maximum change: 0.05`. The command uses a Unix-style shell. On Windows, run the Python statements inside a Python interpreter instead.
+
+## 4. Apply the idea to verification
+
+For `similarity >= threshold` as the match rule:
+
+- **Impersonation:** a different-identity pair breaches when its adversarial similarity is at least the threshold.
+- **Dodging:** a same-identity pair breaches when its adversarial similarity is below the threshold.
+
+The attacker modifies the source image, and the reference remains fixed. Evaluate the resulting score with the specified victim and dataset threshold. A high same-model breach rate does not establish transfer to a different victim. A meaningful comparison also records the pair set, model, preprocessing, budget and failures.
+
+FaceSM combines mirror-fused embeddings and source separation. Read the overview in the [attack repository](https://github.com/cssanchit/face-recognition-transfer-attacks): mirror fusion combines the original and horizontally flipped views; source separation adds a term involving the original source embedding. Milestone 3 uses existing FaceSM implementations rather than asking you to reimplement them.
+
+## 5. Practice and checkpoint
+
+1. Run the numerical example. Change epsilon to `0.02`, predict the output first, and verify the maximum change.
+2. Explain why clipping is needed and why the perturbation budget must specify the pixel scale.
+3. Draw source → surrogate → perturbed source → victim comparison with a fixed reference. Explain same-model versus cross-model evaluation.
+4. Explain impersonation and dodging using the threshold rule, then describe mirror fusion and source separation in your own words.
+5. Complete [Quiz 2](../quizzes/2-adversarial-attacks.md), review its explanations, and continue to [Milestone 3](3-facesm-reproduction.md).
+
+**Checkpoint:** With epsilon 0.02, the output is `[0.22, 0.78, 1.0]` and the maximum change is 0.02.

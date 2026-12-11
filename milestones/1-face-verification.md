@@ -1,17 +1,44 @@
-# Milestone 1: Understand face verification
+# Milestone 1: How face verification works
 
-**Goal:** Explain how a system decides whether two face images belong to the same person. No dataset or GPU is required.
+**Goal:** Follow an image pair through a face verification system and explain its decision and errors. You do not need the dataset or a GPU. This lesson adapts the original internship Basics material into a self-contained guide.
 
-## Learn
+## 1. Verification and identification
 
-A verification system compares a claimed identity with a reference image. It typically detects a face, aligns and crops it, converts the crop into an embedding (a vector of numbers), and compares the two embeddings using a similarity score. It accepts a match when the score meets a chosen threshold. Verification is a one-to-one comparison; identification searches among multiple identities.
+Face recognition uses a facial image to compare identities. In **verification (1:1)**, a person claims an identity and the system compares their image with that identity's reference. In **identification (1:N)**, the system searches among many enrolled identities. This project focuses on verification.
 
-## Do
+A **genuine pair** contains two images of the same person. An **impostor pair** contains images of different people. These are ground-truth labels; a model's match decision can be wrong.
 
-1. Draw the pipeline from two input images to the final match or non-match decision. Label detection, alignment, embedding, similarity and threshold.
-2. Explain in your own words what a genuine pair and an impostor pair are. Give one example of each without using real people's images.
-3. Suppose the match rule is `similarity >= 0.40`. Decide whether scores 0.39, 0.40 and 0.70 are accepted. Explain how changing the threshold can change false accepts and false rejects.
-4. Explain why lighting, pose and image quality can change a comparison. Describe one limitation of relying on a single score.
-5. Write a one-page summary and complete [Quiz 1](../quizzes/1-face-verification.md). Review the explanations before continuing.
+## 2. From images to a decision
 
-**Done when:** Your diagram, decisions and summary are clear enough for another learner to reproduce your reasoning.
+1. **Detection:** locate the face in each image. A detector may fail or find the wrong face.
+2. **Alignment and cropping:** use landmarks such as eye positions to place faces in a more consistent orientation. Poor alignment can change the comparison.
+3. **Feature extraction:** a model such as FaceNet or ArcFace converts each crop into an embedding: a vector of numbers representing facial features. Different models can produce different embeddings.
+4. **Matching:** compare the two embeddings. Cosine similarity measures their directional agreement; higher scores indicate a closer match in this lesson. With threshold `t`, accept when `similarity >= t`, otherwise reject. Some systems use distances instead, where the direction of the rule is reversed.
+
+```text
+image A → detect → align/crop → embedding A ┐
+                                              ├→ cosine similarity → threshold → accept/reject
+image B → detect → align/crop → embedding B ┘
+```
+
+For `t = 0.40`, scores 0.39, 0.40 and 0.70 produce **reject, accept, accept**. Equality is accepted because the rule uses `>=`. A threshold is a decision setting, not an inherent guarantee of identity. Lighting, pose, occlusion and image quality can affect scores.
+
+## 3. Measure mistakes
+
+A **false accept** occurs when an impostor pair is accepted; a **false reject** occurs when a genuine pair is rejected. For a specified dataset and threshold:
+
+- **FAR** = false accepts / all impostor comparisons.
+- **GAR** = genuine accepts / all genuine comparisons.
+- **FNMR** = false rejects / all genuine comparisons = `1 - GAR` for the same comparisons and decision rule.
+
+Example: among 100 impostor pairs, 2 are accepted, so FAR is 2%. Among 80 genuine pairs, 76 are accepted, so GAR is 95% and FNMR is 5%. A higher similarity threshold generally reduces false accepts and increases false rejects; actual rates depend on the scores. Compare models only with a clearly specified dataset, threshold selection procedure and operating point. Check performance across datasets rather than assuming one dataset represents every condition.
+
+## 4. Practice and checkpoint
+
+1. Draw the pipeline above and explain what each stage outputs.
+2. Make up one genuine and one impostor pair without using real images. For threshold 0.40, label genuine scores 0.38 and 0.60 and impostor scores 0.30 and 0.50 as correct or incorrect decisions.
+3. Using the four decisions, calculate FAR, GAR and FNMR. Explain what happens to each pair if the threshold changes to 0.55.
+4. In a short paragraph explain one cause of error and why a single score is not proof of identity.
+5. Complete [Quiz 1](../quizzes/1-face-verification.md); use its explanations to correct your notes. Continue to [Milestone 2](2-adversarial-attacks.md).
+
+**Checkpoint:** At 0.40 the example has one false reject and one false accept, so FAR, GAR and FNMR are each 50%. At 0.55, 0.60 is accepted and the other three scores are rejected.

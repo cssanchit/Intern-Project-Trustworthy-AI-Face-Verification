@@ -41,7 +41,7 @@ source .venv/bin/activate
 pip install -r requirements.txt
 ```
 
-If you already cloned the learning repository, skip its clone command and note its location. Windows users can activate the environment with `.venv\Scripts\activate` in Command Prompt. The first run may need internet access to download model weights.
+If you already cloned the learning repository, skip its clone command and note its location. Windows users can activate the environment with `.venv\Scripts\activate` in Command Prompt. The first run may need internet access to download model weights. If DeepFace cannot write to your home directory, choose a writable cache folder before running: `export DEEPFACE_HOME=/path/to/writable/cache` (on Windows Command Prompt use `set DEEPFACE_HOME=C:\path\to\writable\cache`).
 
 Then run the command below. Replace the dataset path with your actual image folder. The sample path below assumes both repositories were cloned into the same parent directory. Quote paths that contain spaces.
 
@@ -56,37 +56,22 @@ python experiments/generate_adversarial_examples.py \
   --source-lambda 0.20
 ```
 
-The runner writes a paths CSV and the generated images under `outputs/facesm_student_20/`. Keep these outputs so your run can be checked. Use a new output directory for each rerun: existing similarity files may cause the evaluator to reuse earlier scores. Record the FaceSM repository commit, Python version, TensorFlow version, and exact command you used.
+The runner writes generated images under `outputs/facesm_student_20/` as it runs, and writes the paths CSV only after all rows finish. On CPU, allow substantial time; do not interrupt the run while it is working. If it stops early, the images may exist without a paths CSV. Keep these outputs so your run can be checked. Use a new output directory for each rerun: existing similarity files may cause the evaluator to reuse earlier scores. Record the FaceSM repository commit, Python version, TensorFlow version, and exact command you used.
 
 ## Calculate similarities and breach rates
 
-From the root of the cloned FaceSM repository, run its evaluator on your generated paths CSV. Replace the dataset path with your actual image folder. This evaluates only the Facenet512 victim and includes same-model evaluation:
+From the FaceSM repository root, use the learning repository's Facenet512 evaluator. Replace the dataset path with your actual image folder. The evaluator uses ordinary Facenet512 cosine similarity and the same image preprocessing as the reference run.
 
 ```bash
-python paper/core/evaluate_attack_performance.py \
+python ../face-verification-learning/milestones/evaluate_facenet512.py \
   --input-csv outputs/facesm_student_20/Facenet512_facesm_adv_paths.csv \
-  --output-csv outputs/facesm_student_20/performance.csv \
-  --similarity-csv outputs/facesm_student_20/similarity_scores.csv \
-  --base-path /path/to/dataset_extractedfaces \
-  --adv-base-path outputs/facesm_student_20 \
-  --thresholds-json paper/core/verification_thresholds.json \
-  --attacks PGD_SM,MI_FGSM_SM,TI_FGSM_SM,SI_NI_FGSM_SM \
-  --victim-models Facenet512 \
-  --include-same-family-perf \
-  --disable-ir152 \
-  --disable-faceapi \
-  --workers 1 \
-  --print-summary
-```
-
-The evaluator creates `similarity_scores.csv` with clean and adversarial cosine similarities. Its `performance.csv` can be empty for these FaceSM labels; calculate the rates directly from the similarity file with the helper in this learning repository. From the FaceSM repository root, run:
-
-```bash
+  --dataset-root /path/to/dataset_extractedfaces \
+  --output-csv outputs/facesm_student_20/similarity_scores.csv
 python ../face-verification-learning/milestones/summarize_scores.py \
   outputs/facesm_student_20/similarity_scores.csv
 ```
 
-If a file is missing, check the dataset and output paths. If scores are missing, report the failure rather than treating missing values as breaches or successes.
+If a file is missing, check the dataset and output paths. If scores are missing, report the failure rather than treating missing values as breaches or successes. The helper requires all 20 rows for each attack.
 
 ## Evaluate and compare
 
