@@ -25,7 +25,7 @@ Use [`pairs-20.csv`](pairs-20.csv) without changing its rows or order. It contai
 - 5 pairs for each goal from LFW and 5 pairs for each goal from CelebA;
 - original row IDs from the source subset.
 
-The CSV contains relative image paths, not image files. Contact Sanchit Gupta through a private channel to request access to the matching aligned crops and provide the Google account email address to authorize. If you have no private contact method, open an issue asking how to contact the maintainer without including personal information. Do not post your email or data links in a public issue. Set `--dataset-root` to the directory that contains the `lfw_pairs/` and `celeba_pairs/` folders. Do not rename the crops or edit the sample CSV.
+The CSV contains relative image paths, not image files. When you are ready for this exercise, submit the [dataset access request form](https://docs.google.com/forms/d/e/1FAIpQLSc5sfjMsdYsk49NxrbC8xC6zwHEvJ2hbbWVI9p9HXYiNR5E1g/viewform). Provide your name, institution, the Google account email to authorize, and a student ID image or PDF. You may cover sensitive numbers not needed to verify student status. Google sign-in is required for the upload. The maintainer will review your request and contact you; submitting the form does not grant access automatically. Do not post personal details or dataset links in a public issue. Set `--dataset-root` to the directory that contains the `lfw_pairs/` and `celeba_pairs/` folders. Do not rename the crops or edit the sample CSV.
 
 ## Run the attacks
 
