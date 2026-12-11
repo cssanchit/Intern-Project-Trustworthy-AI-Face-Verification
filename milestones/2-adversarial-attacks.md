@@ -50,7 +50,11 @@ The attacker modifies the source image, and the reference remains fixed. Evaluat
 
 FaceSM combines mirror-fused embeddings and source separation. Read the overview in the [attack repository](https://github.com/cssanchit/face-recognition-transfer-attacks): mirror fusion combines the original and horizontally flipped views; source separation adds a term involving the original source embedding. Milestone 3 uses existing FaceSM implementations rather than asking you to reimplement them.
 
-## 5. Practice and checkpoint
+## 5. Practical worksheet
+
+Complete the [FGSM practical worksheet](fgsm-worksheet.md) using the TensorFlow tutorial. You will run a real pretrained classifier, compare four epsilon values, and record the perturbation norms.
+
+## 6. Practice and checkpoint
 
 1. Run the numerical example. Change epsilon to `0.02`, predict the output first, and verify the maximum change.
 2. Explain why clipping is needed and why the perturbation budget must specify the pixel scale.
