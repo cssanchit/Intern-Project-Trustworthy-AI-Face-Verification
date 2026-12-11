@@ -37,4 +37,4 @@ L∞ is the largest absolute component change; L2 is the Euclidean norm across a
 
 Save your executed notebook or a viewable Colab link and a **1–2 page PDF** containing the table, images, explanation, environment details (Python and TensorFlow versions), and sources. Keep your files private unless you choose to share them with the maintainer. Do not include private face images or dataset links in a public issue or pull request.
 
-Return to [Understand adversarial attacks](2-adversarial-attacks.md) and complete [Quiz 2](../quizzes/2-adversarial-attacks.md).
+Return to [Understand adversarial attacks](2-adversarial-attacks.md) and complete [Quiz 1](https://forms.gle/WAP1PsQSv51t5KHu5).

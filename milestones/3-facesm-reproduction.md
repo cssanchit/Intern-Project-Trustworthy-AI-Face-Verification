@@ -106,3 +106,7 @@ Prepare one **2–3 page PDF** containing:
 7. A brief explanation of any mismatch or failure.
 
 Do not claim these results show cross-model transfer. Keep your report and output files in your private workspace.
+
+## Complete Quiz 2
+
+After the experiment, submit [Quiz 2](https://docs.google.com/forms/d/e/1FAIpQLSeSWBl1HeDdkWwvs8TIl1lA24I8lNSqceGVCzDrSwj9FCK2rg/viewform). The form asks for an email address and records your response for the project maintainer.

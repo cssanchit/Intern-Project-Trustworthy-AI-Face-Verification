@@ -6,7 +6,7 @@
 
 A model can change its decision when its input is deliberately modified. An **adversarial example** is an input plus an intentionally chosen perturbation. A small numerical change is not automatically imperceptible to every person; visibility depends on the image, scale and perturbation.
 
-A **white-box** attacker has access to the model and gradients. A **black-box** attacker has restricted access. A transfer attack uses a surrogate model to generate examples and then evaluates them on a different victim. A query-based attack instead uses responses from the target to guide its changes. Access assumptions must be stated when interpreting results.
+A **white-box** attacker has access to the model and gradients. A **black-box** attacker has restricted access. A transfer attack uses a surrogate model to generate examples and then evaluates them on a different victim. A query-based attack instead uses responses from the target to guide its changes; SimBA is one example. Access assumptions must be stated when interpreting results.
 
 ## 2. FGSM, one step at a time
 
@@ -48,7 +48,7 @@ For `similarity >= threshold` as the match rule:
 
 The attacker modifies the source image, and the reference remains fixed. Evaluate the resulting score with the specified victim and dataset threshold. A high same-model breach rate does not establish transfer to a different victim. A meaningful comparison also records the pair set, model, preprocessing, budget and failures.
 
-FaceSM combines mirror-fused embeddings and source separation. Read the overview in the [attack repository](https://github.com/cssanchit/face-recognition-transfer-attacks): mirror fusion combines the original and horizontally flipped views; source separation adds a term involving the original source embedding. Milestone 3 uses existing FaceSM implementations rather than asking you to reimplement them.
+FaceSM combines mirror-fused embeddings and source separation. Read the overview in the [attack repository](https://github.com/cssanchit/face-recognition-transfer-attacks): mirror fusion combines the original and horizontally flipped views; source separation adds a term involving the original source embedding. The next lesson uses existing attack implementations with the FaceSM objective.
 
 ![Illustration of dodging and impersonation](../assets/basics/attack-goals.png)
 
@@ -68,6 +68,6 @@ Complete the [FGSM practical worksheet](fgsm-worksheet.md) using the TensorFlow 
 2. Explain why clipping is needed and why the perturbation budget must specify the pixel scale.
 3. Draw source → surrogate → perturbed source → victim comparison with a fixed reference. Explain same-model versus cross-model evaluation.
 4. Explain impersonation and dodging using the threshold rule, then describe mirror fusion and source separation in your own words.
-5. Complete [Quiz 2](../quizzes/2-adversarial-attacks.md), review its explanations, and continue to [Run face verification attacks](3-facesm-reproduction.md).
+5. Complete [Quiz 1](https://forms.gle/WAP1PsQSv51t5KHu5) after the worksheet. Submit the form to record your response, then continue to [Run face verification attacks](3-facesm-reproduction.md).
 
 **Checkpoint:** With epsilon 0.02, the output is `[0.22, 0.78, 1.0]` and the maximum change is 0.02.

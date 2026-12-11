@@ -31,7 +31,7 @@ image B → detect → align/crop → embedding B ┘
 
 ![Face detection, alignment, embedding, comparison and thresholding](../assets/basics/verification-pipeline.png)
 
-*The original Basics diagram shows each stage. Its formula uses a distance notation; in the examples below we use cosine similarity, so higher values mean a closer match.*
+*The original Basics diagram shows cosine similarity: a score at or above the threshold is a match.*
 
 For `t = 0.40`, scores 0.39, 0.40 and 0.70 produce **reject, accept, accept**. Equality is accepted because the rule uses `>=`. A threshold is a decision setting, not an inherent guarantee of identity. Lighting, pose, occlusion and image quality can affect scores.
 
@@ -71,6 +71,6 @@ Example: among 100 impostor pairs, 2 are accepted, so FAR is 2%. Among 80 genuin
 2. Make up one genuine and one impostor pair without using real images. For threshold 0.40, label genuine scores 0.38 and 0.60 and impostor scores 0.30 and 0.50 as correct or incorrect decisions.
 3. Using the four decisions, calculate FAR, GAR and FNMR. Explain what happens to each pair if the threshold changes to 0.55.
 4. In a short paragraph explain one cause of error and why a single score is not proof of identity.
-5. Complete [Quiz 1](../quizzes/1-face-verification.md); use its explanations to correct your notes. Continue to [Understand adversarial attacks](2-adversarial-attacks.md).
+5. Continue to [Understand adversarial attacks](2-adversarial-attacks.md). After the FGSM worksheet, complete Quiz 1, which covers both lessons.
 
 **Checkpoint:** At 0.40 the example has one false reject and one false accept, so FAR, GAR and FNMR are each 50%. At 0.55, 0.60 is accepted and the other three scores are rejected.

@@ -4,11 +4,11 @@ A self-paced, open learning project for understanding how face verification work
 
 ## Learning path
 
-1. [1. Understand face verification](milestones/1-face-verification.md) · [Quiz 1](quizzes/1-face-verification.md)
-2. [2. Understand adversarial attacks](milestones/2-adversarial-attacks.md) · [Quiz 2](quizzes/2-adversarial-attacks.md)
-3. [3. Run face verification attacks](milestones/3-facesm-reproduction.md)
+1. [Understand face verification](milestones/1-face-verification.md).
+2. [Understand adversarial attacks](milestones/2-adversarial-attacks.md) and complete the [FGSM worksheet](milestones/fgsm-worksheet.md). Then submit [Quiz 1](https://forms.gle/WAP1PsQSv51t5KHu5).
+3. [Run face verification attacks](milestones/3-facesm-reproduction.md). Then submit [Quiz 2](https://docs.google.com/forms/d/e/1FAIpQLSeSWBl1HeDdkWwvs8TIl1lA24I8lNSqceGVCzDrSwj9FCK2rg/viewform).
 
-Follow the three lessons in order and complete each quiz after its lesson. The quizzes include answer explanations for self-checking; they do not record grades. Keep your notes and results in your own private workspace. You can complete the first two milestones without the project dataset.
+Follow the lessons in order. Quiz 1 covers verification and FGSM; Quiz 2 covers the attack experiment and transfer. The Google Forms record responses and collect email addresses for the project maintainer; Quiz 1 uses a signed-in Google account and Quiz 2 asks you to enter an email address. Keep your notes and results in your own private workspace. The first two lessons do not require the project dataset.
 
 ## Data access
 
