@@ -8,7 +8,7 @@ Read [Understand adversarial attacks](2-adversarial-attacks.md), then open the [
 
 ## Your tasks
 
-1. Run the tutorial once. Identify the original predicted label and confidence, the loss used to calculate the input gradient, and the input range used by MobileNetV2. In your own words, explain what the gradient sign and epsilon do.
+1. Run the tutorial cells in order once. Find the cell defining `create_adversarial_pattern`: `tape.watch(input_image)` tells TensorFlow to track the input, and `tape.gradient(loss, input_image)` calculates its gradient. The tutorial sets `pretrained_model.trainable = False`; it does not update model weights. Identify the original predicted label and confidence, the loss used to calculate the input gradient, and the input range used by MobileNetV2. In your own words, explain what the gradient sign and epsilon do.
 2. Using the **same image and model**, run FGSM with epsilon values **0, 0.01, 0.05, and 0.1**. Keep the tutorial's input scaling and other settings fixed. Change the `epsilons` list in the final experiment cell; rerun that cell. If a value fails, report the error rather than inventing a result.
 3. Complete the table below. Compare each label with the epsilon 0 label. Confidence is the model's top predicted class confidence; do not interpret it as a guarantee that the prediction is correct.
 
@@ -19,7 +19,7 @@ Read [Understand adversarial attacks](2-adversarial-attacks.md), then open the [
 | 0.05 | | | | | |
 | 0.1 | | | | | |
 
-4. Show the original image and perturbed images for **at least two nonzero epsilon values**. Calculate each norm from the **clipped adversarial image minus the original input**, in the model's `[-1, 1]` scale. For each epsilon, add this to a new cell after the tutorial's perturbation cell:
+4. Show the original image and perturbed images for **at least two nonzero epsilon values**. To calculate all four norms, add **one new code cell** after the tutorial cell containing `perturbations = create_adversarial_pattern(image, label)`, paste the following code, and run it once. It calculates each norm from the **clipped adversarial image minus the original input**, in the model's `[-1, 1]` scale:
 
 ```python
 for eps in [0.0, 0.01, 0.05, 0.1]:
@@ -31,6 +31,8 @@ for eps in [0.0, 0.01, 0.05, 0.1]:
 ```
 
 L∞ is the largest absolute component change; L2 is the Euclidean norm across all image components. Clipping can make the observed changes smaller than the un-clipped step. The same numeric epsilon has a different meaning on a different input scale.
+
+For epsilon 0, both norms should be zero. For each other row, L∞ should be no greater than epsilon, apart from tiny floating-point rounding. If you see `NameError` for `image` or `perturbations`, run the preceding tutorial cells in order and rerun this cell. Write down the error if a download or runtime step still fails.
 5. Explain why predictions or confidence might change, what each norm measures, and one limitation of drawing conclusions from a single image. A successful label change is not guaranteed; report what you actually observe.
 
 ## Keep your work
