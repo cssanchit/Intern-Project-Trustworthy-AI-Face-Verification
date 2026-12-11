@@ -6,7 +6,18 @@ Run four existing adversarial attacks from the public [attack repository](https:
 
 The attacks use the FaceSM objective, which combines mirror-fused face embeddings with a source-separation term. FaceSM is an objective, and PGD, MI-FGSM, TI-FGSM and SI-NI-FGSM are the attack methods. Read the overview in the public repository before running the experiment.
 
-## What to run
+## First, understand the experiment
+
+In the previous lesson you changed an image to affect a classifier. Here the model compares **two face images**: a source and a fixed reference. It produces embeddings, compares them using cosine similarity, and accepts a match when the similarity is at least the dataset threshold. An attack changes only the source image; the reference image stays the same.
+
+- **Impersonation:** the two images are of different people. The attack tries to raise their similarity until the verifier accepts them as a match.
+- **Dodging:** the two images are of the same person. The attack tries to lower their similarity until the verifier rejects the match.
+
+For example, with a threshold of `0.40`, an impersonation pair changing from `0.30` to `0.45` crosses the threshold and breaches. A dodging pair changing from `0.65` to `0.35` also breaches. A score that moves in the intended direction without crossing the threshold has an impact but is not a breach. These numbers are only examples; use the dataset-specific thresholds below for the actual experiment.
+
+We will generate new images with four existing methods, calculate their similarities, and compare the results with a reference. FaceSM is the **objective used during generation**; it is not a separate attack. The evaluation uses the ordinary Facenet512 embedding.
+
+## Step 1 · Choose the settings
 
 Run these four attacks with the FaceSM objective:
 
@@ -17,7 +28,7 @@ Run these four attacks with the FaceSM objective:
 
 Use **Facenet512** as the attacker for all four. Set `source_lambda` to **0.20**. Keep the public runner defaults for all other attack settings.
 
-## Input pairs
+## Step 2 · Request data and locate the pairs
 
 Use [`pairs-20.csv`](pairs-20.csv) without changing its rows or order. It contains:
 
@@ -27,7 +38,17 @@ Use [`pairs-20.csv`](pairs-20.csv) without changing its rows or order. It contai
 
 The CSV contains relative image paths, not image files. When you are ready for this exercise, submit the [dataset access request form](https://docs.google.com/forms/d/e/1FAIpQLSc5sfjMsdYsk49NxrbC8xC6zwHEvJ2hbbWVI9p9HXYiNR5E1g/viewform). Provide your name, institution, the Google account email to authorize, and a student ID image or PDF. You may cover sensitive numbers not needed to verify student status. Google sign-in is required for the upload. The maintainer will review your request and contact you; submitting the form does not grant access automatically. Do not post personal details or dataset links in a public issue. Set `--dataset-root` to the directory that contains the `lfw_pairs/` and `celeba_pairs/` folders. Do not rename the crops or edit the sample CSV.
 
-## Run the attacks
+After approval, download and extract the data. Check that your folder has this structure (the actual parent path can be different):
+
+```text
+dataset_extractedfaces/
+├── lfw_pairs/
+└── celeba_pairs/
+```
+
+The CSV tells the runner which source and reference images to use; it does not contain the images. Keep the downloaded dataset private.
+
+## Step 3 · Set up the repositories
 
 First clone this learning repository and the attack repository into the same parent directory. Run these commands in a terminal (macOS or Linux):
 
@@ -43,12 +64,16 @@ pip install -r requirements.txt
 
 If you already cloned the learning repository, skip its clone command and note its location. The commands below use a Unix-style shell; Windows users can use Git Bash, including `source .venv/Scripts/activate` to activate the environment. The reference run used Python 3.12; dependencies in the attack repository are not pinned, so installation or results can vary. The first run may need internet access to download model weights. If DeepFace cannot write to your home directory, choose a writable cache folder before running: `export DEEPFACE_HOME=/path/to/writable/cache`.
 
-Then run the command below. Replace the dataset path with your actual image folder. The sample path below assumes both repositories were cloned into the same parent directory. Quote paths that contain spaces.
+## Step 4 · Generate adversarial images
+
+Stay in the `face-recognition-transfer-attacks` directory with the virtual environment active. Replace `/path/to/dataset_extractedfaces` in the command with the folder you located in step 2. For example, if your folder is `/Users/me/face data/dataset_extractedfaces`, use `--dataset-root "/Users/me/face data/dataset_extractedfaces"`. Do not type the example path unless it is your actual path.
+
+Run the command below. The sample path below assumes both repositories were cloned into the same parent directory. Quote paths that contain spaces.
 
 ```bash
 python experiments/generate_adversarial_examples.py \
   --input-csv ../face-verification-learning/milestones/pairs-20.csv \
-  --dataset-root /path/to/dataset_extractedfaces \
+  --dataset-root "/path/to/dataset_extractedfaces" \
   --output-root outputs/facesm_student_20 \
   --attacker-model Facenet512 \
   --attacks PGD,MI_FGSM,TI_FGSM,SI_NI_FGSM \
@@ -56,16 +81,18 @@ python experiments/generate_adversarial_examples.py \
   --source-lambda 0.20
 ```
 
-The runner writes generated images under `outputs/facesm_student_20/` as it runs, and writes the paths CSV only after all rows finish. On CPU, allow substantial time; do not interrupt the run while it is working. If it stops early, the images may exist without a paths CSV. Keep these outputs so your run can be checked. Use a new output directory for each rerun: existing similarity files may cause the evaluator to reuse earlier scores. Record the FaceSM repository commit, Python version, TensorFlow version, and exact command you used.
+The runner writes generated images under `outputs/facesm_student_20/` as it runs, and writes the paths CSV only after all rows finish. On CPU, allow substantial time; do not interrupt the run while it is working. If it stops early, the images may exist without a paths CSV. Keep these outputs so your run can be checked. Use a new output directory for each rerun so you can tell the results apart. Record the FaceSM repository commit, Python version, TensorFlow version, and exact command you used.
 
-## Calculate similarities and breach rates
+**Checkpoint:** When generation completes, look for `outputs/facesm_student_20/Facenet512_facesm_adv_paths.csv`. It records the generated image paths for each input pair. If it is missing, check the terminal for an error before moving on.
+
+## Step 5 · Calculate similarities and breach rates
 
 From the FaceSM repository root, use the learning repository's Facenet512 evaluator. Replace the dataset path with your actual image folder. The evaluator uses ordinary Facenet512 cosine similarity and the same image preprocessing as the reference run.
 
 ```bash
 python ../face-verification-learning/milestones/evaluate_facenet512.py \
   --input-csv outputs/facesm_student_20/Facenet512_facesm_adv_paths.csv \
-  --dataset-root /path/to/dataset_extractedfaces \
+  --dataset-root "/path/to/dataset_extractedfaces" \
   --output-csv outputs/facesm_student_20/similarity_scores.csv
 python ../face-verification-learning/milestones/summarize_scores.py \
   outputs/facesm_student_20/similarity_scores.csv \
@@ -74,7 +101,9 @@ python ../face-verification-learning/milestones/summarize_scores.py \
 
 If a file is missing, check the dataset and output paths. If scores are missing, report the failure rather than treating missing values as breaches or successes. The helper requires all 20 rows for each attack.
 
-## Evaluate and compare
+**Checkpoint:** The first command saves one row per pair in `similarity_scores.csv`. The second prints each attack's breach count, percentage and mean impact. Keep the CSV private because it contains image paths.
+
+## Step 6 · Understand and compare your results
 
 Use the matching Facenet512 thresholds from the FaceSM repository `paper/core/verification_thresholds.json`:
 
@@ -94,7 +123,7 @@ For impact, use `adversarial similarity - clean similarity` for impersonation an
 
 The reference evaluation uses Facenet512 for both attack generation and verification. This is a **same-model** check. It does not measure transfer to a different victim model, and it is not the paper's full benchmark. Fresh runs may differ slightly because generation can be nondeterministic.
 
-## Record your work
+## Step 7 · Record your work
 
 Prepare one **2–3 page PDF** containing:
 
@@ -108,7 +137,7 @@ Prepare one **2–3 page PDF** containing:
 
 Do not claim these results show cross-model transfer. Keep your report and output files in your private workspace.
 
-## Complete Quiz 2
+## Step 8 · Complete Quiz 2
 
 After the experiment, submit [Quiz 2](https://docs.google.com/forms/d/e/1FAIpQLSeSWBl1HeDdkWwvs8TIl1lA24I8lNSqceGVCzDrSwj9FCK2rg/viewform). The form asks for an email address and records your response for the project maintainer.
 
