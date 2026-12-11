@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 320" role="img" aria-labelledby="title desc">
+<title id="title">Face verification and adversarial robustness</title><desc id="desc">An illustrated learning path from a face image to an embedding, comparison, and robustness evaluation.</desc>
+<defs><linearGradient id="bg" x2="1" y2="1"><stop stop-color="#12243d"/><stop offset="1" stop-color="#23546a"/></linearGradient></defs>
+<rect width="1200" height="320" rx="24" fill="url(#bg)"/>
+<circle cx="1090" cy="-30" r="210" fill="#60d5c1" opacity=".07"/><circle cx="45" cy="315" r="155" fill="#7aa9ff" opacity=".08"/>
+<text x="55" y="66" fill="#a9eedf" font-family="Arial,sans-serif" font-size="19" font-weight="bold" letter-spacing="2">AN OPEN LEARNING PROJECT</text>
+<text x="55" y="112" fill="white" font-family="Arial,sans-serif" font-size="34" font-weight="bold">From face verification</text>
+<text x="55" y="154" fill="white" font-family="Arial,sans-serif" font-size="34" font-weight="bold">to adversarial robustness</text>
+<text x="55" y="194" fill="#d1e5ef" font-family="Arial,sans-serif" font-size="19">Learn the concepts. Run experiments. Explore research.</text>
+<g font-family="Arial,sans-serif" text-anchor="middle" font-size="16" font-weight="bold">
+<rect x="55" y="235" width="155" height="46" rx="12" fill="#fff" opacity=".12"/><text x="132" y="264" fill="#fff">01  Understand</text>
+<rect x="225" y="235" width="155" height="46" rx="12" fill="#fff" opacity=".12"/><text x="302" y="264" fill="#fff">02  Explore</text>
+<rect x="395" y="235" width="155" height="46" rx="12" fill="#fff" opacity=".12"/><text x="472" y="264" fill="#fff">03  Experiment</text>
+<rect x="565" y="235" width="155" height="46" rx="12" fill="#fff" opacity=".12"/><text x="642" y="264" fill="#fff">04  Contribute</text></g>
+<g transform="translate(840 60)" fill="none" stroke="#a8eee0" stroke-width="5" stroke-linecap="round"><rect x="25" y="8" width="195" height="195" rx="24" opacity=".7"/><circle cx="122" cy="78" r="34"/><path d="M66 164c7-31 28-47 56-47s49 16 56 47"/><path d="M9 49V17h32M204 17h32v32M9 165v32h32M204 197h32v-32" stroke="#fff"/><circle cx="242" cy="190" r="34" fill="#36ae99" stroke="#12243d"/><path d="m228 190 10 10 19-22" stroke="#fff"/></g>
+</svg>
