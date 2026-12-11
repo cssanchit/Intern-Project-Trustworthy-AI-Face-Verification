@@ -110,3 +110,5 @@ Do not claim these results show cross-model transfer. Keep your report and outpu
 ## Complete Quiz 2
 
 After the experiment, submit [Quiz 2](https://docs.google.com/forms/d/e/1FAIpQLSeSWBl1HeDdkWwvs8TIl1lA24I8lNSqceGVCzDrSwj9FCK2rg/viewform). The form asks for an email address and records your response for the project maintainer.
+
+After Quiz 2, continue to [Design, evaluate and contribute a new attack](4-contribute-an-attack.md).
