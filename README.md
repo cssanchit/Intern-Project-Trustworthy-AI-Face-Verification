@@ -12,25 +12,29 @@ Face verification is used to compare a person's face with a reference image. Lik
 
 The exercises cover similarity scores, threshold-based decisions, adversarial perturbations, and the distinction between same-model evaluation and transfer to another model. Students document their methods, results, and limitations.
 
+## Before you begin
+
+Start with basic Python, a browser, internet access and a Google account for Colab and quizzes. You can complete lessons 1 and 2 before requesting any data. For an internship, agree a deadline and a private way to share your notebook and reports with the maintainer. Each quiz records your verified Google account email and your answers.
+
 ## Project structure
 
-Follow the steps in order. Each builds on the previous one; you do not need the project dataset for the first two.
+Work through lessons 1–3 in order. The core project ends with the lesson 3 report and Quiz 2. Lesson 4 is optional.
 
 ### 1 · Understand face verification
 
-Learn how face images become embeddings, how similarity and thresholds lead to a decision, and how to interpret errors. Practice with worked examples and diagrams.
+Learn how face images become embeddings, how similarity and thresholds lead to a decision, and how to interpret errors. Keep your pipeline sketch and threshold calculations in your notes.
 
 **[Start lesson 1 →](milestones/1-face-verification.md)**
 
 ### 2 · Study adversarial attacks
 
-Learn the ideas behind adversarial examples and FGSM. Run a classifier experiment with different perturbation budgets using the [FGSM worksheet](milestones/fgsm-worksheet.md), then submit [Quiz 1](https://forms.gle/WAP1PsQSv51t5KHu5).
+Learn the ideas behind adversarial examples and FGSM. Run a classifier experiment with different perturbation budgets using the [FGSM worksheet](milestones/fgsm-worksheet.md), save your executed notebook and 1–2 page worksheet report, then submit [Quiz 1](https://forms.gle/WAP1PsQSv51t5KHu5).
 
 **[Start lesson 2 →](milestones/2-adversarial-attacks.md)**
 
 ### 3 · Run face verification attacks
 
-Apply existing attacks to a fixed set of face pairs, calculate similarity and breach rates, and compare your results with a reference run. Request dataset access when you reach this step, then complete [Quiz 2](https://docs.google.com/forms/d/e/1FAIpQLSeSWBl1HeDdkWwvs8TIl1lA24I8lNSqceGVCzDrSwj9FCK2rg/viewform).
+Apply existing attacks to a fixed set of face pairs, calculate similarity and breach rates, and compare your results with a reference run. At the start of the lesson, request access to the private dataset. You will also need Git, a local Python environment and disk space for model weights and outputs. You can use a CPU, though the experiment can take substantial time. Once you have finished the experiment, save the private 2–3 page report and complete [Quiz 2](https://docs.google.com/forms/d/e/1FAIpQLSeSWBl1HeDdkWwvs8TIl1lA24I8lNSqceGVCzDrSwj9FCK2rg/viewform).
 
 **[Start lesson 3 →](milestones/3-facesm-reproduction.md)**
 
@@ -52,22 +56,22 @@ The following contributors are credited in the toolkit for implementing, adaptin
 - **Ananya Jain** — Jaypee Institute of Information Technology, Noida
 - **[Lakshita Sharma](https://github.com/slakshita04)** — Bhagwan Parshuram Institute of Technology
 - **Bhumika Singh** — SRM Institute of Science and Technology
-- **Om Singh Rawat** — IIT Delhi
+- **[Om Singh Rawat](https://github.com/Om-Singh-Rawat)** — IIT Delhi
 - **[Chidroopa Kanaparthy](https://github.com/Chidroopakanaparthy)** — Maharaja Agrasen Institute of Technology (MAIT)
 - **[Chirag Sharma](https://github.com/chiraagsharma24)** — IIIT Vadodara
-- **Janhavi Kishor** — SRM University
-- **Aditi Raj** — IGDTUW
+- **[Janhavi Kishor](https://github.com/Janhavi187)** — SRM University
+- **[Aditi Raj](https://github.com/aditiraj2006)** — IGDTUW
 - **[Kkartik Aggarwal](https://github.com/skigeek16)** — Delhi Technological University (DTU)
-- **Keshav Raj** — IIIT Delhi
+- **[Keshav Raj](https://github.com/keshavraj220507)** — IIIT Delhi
 - **Pratyush Kumar** — KCC Institute of Technology and Management, A.K.T.U.
 - **[Charushi](https://github.com/Charushi06)** — IGDTUW
 - **[Krish Bansal](https://github.com/KrishBnsl)** — Delhi Technological University (DTU)
-- **Arnav Asthana** — IIIT Delhi
+- **[Arnav Asthana](https://github.com/Arnav1730)** — IIIT Delhi
 - **[Kushal Khemka](https://github.com/Kushalkhemka)** — Delhi Technological University (DTU)
 - **[Amogh Saxena](https://github.com/SaxenaAmogh)** — ADGIPS, Delhi
-- **Khushi** — IGDTUW
-- **Hiya Trehan** — IGDTUW
-- **Puneet Kumar** — Indian Institute of Information Technology, Senapati, Manipur
+- **[Khushi](https://github.com/Khushi250321)** — IGDTUW
+- **[Hiya Trehan](https://github.com/Heya28)** — IGDTUW
+- **[Puneet Kumar](https://github.com/puneetkumar-2005)** — Indian Institute of Information Technology, Senapati, Manipur
 
 ## Expected outcomes
 
@@ -79,12 +83,6 @@ The following contributors are credited in the toolkit for implementing, adaptin
 Record observations and report any errors or incomplete work.
 
 Use the [concept and interview guide](milestones/interview-preparation.md) to practise explaining the work, including its limits, after each stage.
-
-## Before you begin
-
-You should be comfortable with basic Python and reading simple code. Steps 1 and 2 introduce the concepts and use a browser and Google Colab; a Google account and internet connection are needed for the worksheet and quizzes. Step 3 also needs Git, a local Python environment, enough disk space for dependencies and model weights, and approved access to the face crops. A GPU is not required, but the four-attack run can take substantial time on a CPU. Step 4 is an advanced research project: it requires reading a paper, adapting code, running experiments and working with GitHub. Ask for help when needed.
-
-Quiz 1 covers verification and FGSM; Quiz 2 covers the attack experiment and transfer. Both Google Forms require sign-in and record your verified Google account email with your response for the project maintainer. Keep your worksheet, experiment report and outputs privately. The quizzes do not submit your reports automatically. If you are doing this as an internship, agree a private submission method and deadline with the maintainer.
 
 ## Getting help
 

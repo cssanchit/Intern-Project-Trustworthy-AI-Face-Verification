@@ -68,9 +68,10 @@ Example: among 100 impostor pairs, 2 are accepted, so FAR is 2%. Among 80 genuin
 ## 5. Practice and checkpoint
 
 1. Draw the pipeline above and explain what each stage outputs.
-2. Make up one genuine and one impostor pair without using real images. For threshold 0.40, label genuine scores 0.38 and 0.60 and impostor scores 0.30 and 0.50 as correct or incorrect decisions.
+2. Genuine pairs A and B score 0.38 and 0.60 respectively. Impostor pairs C and D score 0.30 and 0.50 respectively. At threshold 0.40, write “accept” or “reject” for each pair. Circle each decision that is wrong for the given identity label.
 3. Using the four decisions, calculate FAR, GAR and FNMR. Explain what happens to each pair if the threshold changes to 0.55.
 4. In a short paragraph explain one cause of error and why a single score is not proof of identity.
-5. Continue to [Understand adversarial attacks](2-adversarial-attacks.md). After the FGSM worksheet, complete Quiz 1, which covers both lessons.
 
 **Checkpoint:** At 0.40 the example has one false reject and one false accept, so FAR, GAR and FNMR are each 50%. At 0.55, 0.60 is accepted and the other three scores are rejected.
+
+For extra practice, try the [face verification questions](../quizzes/1-face-verification.md). Continue to [lesson 2](2-adversarial-attacks.md) and its worksheet before submitting Quiz 1, which covers both lessons.

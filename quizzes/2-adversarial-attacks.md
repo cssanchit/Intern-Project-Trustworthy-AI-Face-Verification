@@ -1,6 +1,6 @@
-# Quiz 2: Adversarial attacks
+# Practice questions on adversarial attacks
 
-Choose one answer for each question, then expand the answer key. This quiz is self-graded and does not submit responses.
+Choose one answer for each question, then expand the answer key. Use this page for optional self-study.
 
 1. What is the goal of impersonation? A. Make different identities match B. Make a genuine pair fail C. Detect a face
 2. With `similarity >= threshold` as the match rule, when does dodging breach verification? A. At or above the threshold B. Below the threshold C. At every score
@@ -24,4 +24,4 @@ Choose one answer for each question, then expand the answer key. This quiz is se
 
 </details>
 
-Return to [Understand adversarial attacks](../milestones/2-adversarial-attacks.md) or continue to [Run face verification attacks](../milestones/3-facesm-reproduction.md).
+Review [lesson 2](../milestones/2-adversarial-attacks.md) for the concepts. After completing the [lesson 3 experiment](../milestones/3-facesm-reproduction.md), submit [Quiz 2 on Google Forms](https://docs.google.com/forms/d/e/1FAIpQLSeSWBl1HeDdkWwvs8TIl1lA24I8lNSqceGVCzDrSwj9FCK2rg/viewform) to record your answers for the internship.

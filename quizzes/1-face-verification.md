@@ -1,6 +1,6 @@
-# Quiz 1: Face verification
+# Practice questions on face verification
 
-Choose one answer for each question, then expand the answer key and explain any mistake in your notes. This quiz is self-graded and does not submit responses.
+Choose one answer for each question, then expand the answer key and explain any mistake in your notes. Use this page for optional self-study.
 
 1. What does verification compare? A. One claimed identity with a reference B. A face with every identity in a database C. Two image filenames
 2. What is an embedding? A. A decision threshold B. A vector representation of a face C. A person's name
@@ -22,4 +22,4 @@ Choose one answer for each question, then expand the answer key and explain any 
 
 </details>
 
-Return to [Understand face verification](../milestones/1-face-verification.md) or continue to [Understand adversarial attacks](../milestones/2-adversarial-attacks.md).
+After lesson 1, continue to [lesson 2](../milestones/2-adversarial-attacks.md) and finish its [worksheet](../milestones/fgsm-worksheet.md). Then submit [Quiz 1 on Google Forms](https://forms.gle/WAP1PsQSv51t5KHu5) to record your answers for the internship.
