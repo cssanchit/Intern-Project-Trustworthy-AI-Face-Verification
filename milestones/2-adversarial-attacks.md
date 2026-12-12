@@ -1,6 +1,6 @@
 # Understand adversarial attacks
 
-**Goal:** Understand how an adversarial example is constructed, run a small numerical FGSM exercise, and connect it to face verification. This milestone needs Python 3 but no dataset, model download or GPU.
+**Goal:** Understand how an adversarial example is constructed, run a small numerical FGSM exercise, and connect it to face verification. You can run the numerical example in a blank Python 3 notebook in Colab. The worksheet then downloads a sample image and a pretrained classifier. A CPU runtime is sufficient for both exercises.
 
 ## 1. What is an adversarial example?
 

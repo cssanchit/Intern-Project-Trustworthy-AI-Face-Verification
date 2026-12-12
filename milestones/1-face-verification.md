@@ -74,4 +74,19 @@ Example: among 100 impostor pairs, 2 are accepted, so FAR is 2%. Among 80 genuin
 
 **Checkpoint:** At 0.40 the example has one false reject and one false accept, so FAR, GAR and FNMR are each 50%. At 0.55, 0.60 is accepted and the other three scores are rejected.
 
+### Which threshold would you choose?
+
+Keep the same four pairs. Suppose you are reviewing a phone unlock system. A wrong match lets someone else in. A missed match makes the owner enter a PIN. Compare the two thresholds above with a third option, 0.35.
+
+1. Predict which decision will change when you lower the threshold from 0.40 to 0.35. Check all four scores.
+2. Recommend a threshold for this example. Give the number of false accepts and false rejects, and explain the cost you prioritised.
+3. Name one new condition you would test before recommending a threshold for real users.
+
+<details>
+<summary>Check your reasoning</summary>
+
+At 0.35, genuine pair A now passes. Both genuine pairs pass, but impostor D still passes too. At 0.55, both impostors are rejected and one genuine pair fails. Both settings get three of four decisions right, yet the mistakes have different consequences. With only two pairs of each type, one error moves a rate by 50 percentage points. A real choice needs a larger validation sample and a separate test set.
+
+</details>
+
 For extra practice, try the [face verification questions](../quizzes/1-face-verification.md). Continue to [lesson 2](2-adversarial-attacks.md) and its worksheet before submitting Quiz 1, which covers both lessons.
