@@ -82,6 +82,22 @@ Keep the same four pairs. Suppose you are reviewing a phone unlock system. A wro
 2. Recommend a threshold for this example. Give the number of false accepts and false rejects, and explain the cost you prioritised.
 3. Name one new condition you would test before recommending a threshold for real users.
 
+#### Test your choice on new pairs
+
+Write down your chosen threshold and your reason **before opening the new scores**. Treat A–D as your validation set, where you make decisions. Use E–H as a small test set to see how your choice holds up.
+
+<details>
+<summary>Reveal the four new pairs</summary>
+
+- Genuine pairs E and F score 0.55 and 0.40.
+- Impostor pairs G and H score 0.56 and 0.36.
+
+Apply your original threshold once. Remember that a score equal to the threshold counts as a match. Record which pairs pass and count both kinds of error.
+
+</details>
+
+**Keep in your notes.** Write two sentences comparing your validation and test results. If you now want to change your threshold, explain why you would need fresh pairs to evaluate that change fairly.
+
 <details>
 <summary>Check your reasoning</summary>
 
@@ -94,6 +110,16 @@ Keep the same four pairs. Suppose you are reviewing a phone unlock system. A wro
 Lowering the threshold from 0.40 to 0.35 changes only A. At 0.35 and 0.55, accuracy is the same, but the mistakes have different costs.
 
 **Example recommendation.** I would choose 0.55 for this exercise because preventing an incorrect unlock matters more to me than an extra PIN prompt. I would test the same rule in low light to see whether more owners are rejected.
+
+**Test results.** Read the row for the threshold you chose.
+
+| Threshold | Accepted pairs | False accepts | False rejects |
+|---|---|---|---|
+| 0.35 | E, F, G, H | G, H | None |
+| 0.40 | E, F, G | G | None |
+| 0.55 | E, G | G | F |
+
+If you adjusted the threshold after seeing E–H, those pairs would have influenced your choice. They would then be part of your validation data.
 
 With only two pairs of each type, one error changes the corresponding rate by 50 percentage points. Choose a real threshold on a larger validation sample and evaluate it on a separate test set.
 
