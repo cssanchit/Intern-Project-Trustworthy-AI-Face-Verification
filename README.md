@@ -49,6 +49,8 @@ Choose a research paper, adapt a method to face verification, and compare it wit
 
 Record observations and report any errors or incomplete work.
 
+Use the [concept and interview guide](milestones/interview-preparation.md) to practise explaining the work, including its limits, after each stage.
+
 ## Before you begin
 
 You should be comfortable with basic Python and reading simple code. Steps 1 and 2 introduce the concepts and use a browser and Google Colab; a Google account and internet connection are needed for the worksheet and quizzes. Step 3 also needs Git, a local Python environment, enough disk space for dependencies and model weights, and approved access to the face crops. A GPU is not required, but the four-attack run can take substantial time on a CPU. Step 4 is an advanced research project: it requires reading a paper, adapting code, running experiments and working with GitHub. Ask for help when needed.

@@ -120,6 +120,8 @@ For each pair and attack, compare the adversarial similarity to that pair's data
 
 Compute each attack's breach rate as `number of breaches / 20 × 100`. Compare your four rates with [reference results](reference-results.md). Also report how many images were generated successfully and any failures.
 
+This is a **final breach rate**: it counts every adversarial score on the breach side of the threshold, even if the clean pair was already there. To understand what changed, also compare the clean and adversarial decisions for each pair. Count how many clean pairs were initially correct and how many of those became breaches. Report both the count and the number of initially correct pairs; if that denominator is zero, report the rate as not applicable. Do not substitute this conditional rate for the reference breach rate.
+
 For impact, use `adversarial similarity - clean similarity` for impersonation and `clean similarity - adversarial similarity` for dodging, then average across the 20 pairs. Positive impact means the similarity moved in the intended direction.
 
 The reference evaluation uses Facenet512 for both attack generation and verification. This is a **same-model** check. It does not measure transfer to a different victim model, and it is not the paper's full benchmark. Fresh runs may differ slightly because generation can be nondeterministic.
@@ -135,6 +137,7 @@ Prepare one **2–3 page PDF** containing:
 5. The attack repository commit, Python and TensorFlow versions, and exact command.
 6. A private location for your generated images and paths CSV, available to the project maintainer on request.
 7. A brief explanation of any mismatch or failure.
+8. The number of initially correct clean pairs and, for each attack, how many of those changed into breaches. Explain how this differs from the reference rate.
 
 Do not claim these results show cross-model transfer. Keep your report and output files in your private workspace.
 
@@ -143,3 +146,5 @@ Do not claim these results show cross-model transfer. Keep your report and outpu
 After the experiment, submit [Quiz 2](https://docs.google.com/forms/d/e/1FAIpQLSeSWBl1HeDdkWwvs8TIl1lA24I8lNSqceGVCzDrSwj9FCK2rg/viewform). Sign in to your Google account; its verified email is recorded with your response for the project maintainer.
 
 After Quiz 2, continue to [Read a paper and contribute an attack](4-contribute-an-attack.md).
+
+For discussion practice, use the [concept and interview guide](interview-preparation.md). Explain only the experiments you completed and the results you actually observed.
