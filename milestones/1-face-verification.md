@@ -85,7 +85,17 @@ Keep the same four pairs. Suppose you are reviewing a phone unlock system. A wro
 <details>
 <summary>Check your reasoning</summary>
 
-At 0.35, genuine pair A now passes. Both genuine pairs pass, but impostor D still passes too. At 0.55, both impostors are rejected and one genuine pair fails. Both settings get three of four decisions right, yet the mistakes have different consequences. With only two pairs of each type, one error moves a rate by 50 percentage points. A real choice needs a larger validation sample and a separate test set.
+| Threshold | Accepted pairs | False accepts | False rejects | Correct |
+|---|---|---|---|---|
+| 0.35 | A, B, D | D | None | 3/4 |
+| 0.40 | B, D | D | A | 2/4 |
+| 0.55 | B | None | A | 3/4 |
+
+Lowering the threshold from 0.40 to 0.35 changes only A. At 0.35 and 0.55, accuracy is the same, but the mistakes have different costs.
+
+**Example recommendation.** I would choose 0.55 for this exercise because preventing an incorrect unlock matters more to me than an extra PIN prompt. I would test the same rule in low light to see whether more owners are rejected.
+
+With only two pairs of each type, one error changes the corresponding rate by 50 percentage points. Choose a real threshold on a larger validation sample and evaluate it on a separate test set.
 
 </details>
 
