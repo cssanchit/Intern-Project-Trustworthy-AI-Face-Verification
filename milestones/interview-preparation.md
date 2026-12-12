@@ -2,6 +2,8 @@
 
 Use this guide after completing the relevant lesson. Answer in your own words and refer to your actual notebook or report. You can practise the first two sections without access to the face dataset. If you did not run a later experiment, describe what you learned rather than presenting it as completed work.
 
+Return to the relevant material when you need a refresher: [face verification](1-face-verification.md), [adversarial attacks](2-adversarial-attacks.md), the [FGSM worksheet](fgsm-worksheet.md), or the [face attack experiment](3-facesm-reproduction.md).
+
 ## 1 · Explain a verification decision
 
 Draw the path from two images to an accept or reject decision. Identify detection, alignment, embeddings, similarity and the threshold. Explain the difference between a genuine pair and a model's decision.
@@ -22,7 +24,7 @@ Be ready for: “What would you conclude if epsilon increased but the predicted 
 
 If you completed lesson 3, describe the source and reference, impersonation and dodging goals, fixed pairs, Facenet512 model, FaceSM objective, thresholds and one attack. Distinguish the attack method from the objective. Show how one clean and adversarial score leads to a decision using the applicable threshold; use anonymous pair IDs and keep images and file paths private.
 
-Suppose 20 pairs produce 18 final breaches, but only 15 were correctly classified before the attack, of which 13 became breaches. The final breach rate is 18/20 = 90%; the conditional decision-change rate is 13/15 ≈ 86.7%. Explain why those answer different questions. Do not treat these illustrative numbers as your results.
+Suppose 20 pairs produce 18 final breaches, but only 15 were correctly classified before the attack, of which 13 became breaches. The final breach rate is 18/20 = 90%; the conditional decision-change rate is 13/15 ≈ 86.7%. The remaining five final breaches were already breaches on the clean input. Explain why the two rates answer different questions. Do not treat these illustrative numbers as your results.
 
 Explain why the reference run measures **same-model** behavior, not transfer, and why its 20-pair sample cannot establish general performance. Discuss at least one failure, uncertainty or next test, such as evaluating on another model using an appropriate threshold and the same pairs.
 
