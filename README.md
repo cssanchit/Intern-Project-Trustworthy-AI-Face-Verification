@@ -6,6 +6,8 @@ This student project introduces face verification and the evaluation of adversar
 
 [**Start with face verification →**](milestones/1-face-verification.md)
 
+Interested in language models? Explore the [Generative AI project](https://github.com/cssanchit/Intern-Project-Trustworthy-AI-GenAI).
+
 ## Why this project matters
 
 Face verification is used to compare a person's face with a reference image. Like other machine learning systems, it can make mistakes, and carefully chosen changes to an image can affect its decisions. Understanding these limitations helps researchers evaluate systems more carefully and develop more reliable technology.
