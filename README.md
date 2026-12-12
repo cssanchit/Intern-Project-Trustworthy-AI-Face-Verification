@@ -50,21 +50,21 @@ The following contributors are credited in the toolkit for implementing, adaptin
 
 - **Vishaka** — Delhi University
 - **Ananya Jain** — Jaypee Institute of Information Technology, Noida
-- **Lakshita Sharma** — Bhagwan Parshuram Institute of Technology
+- **[Lakshita Sharma](https://github.com/slakshita04)** — Bhagwan Parshuram Institute of Technology
 - **Bhumika Singh** — SRM Institute of Science and Technology
 - **Om Singh Rawat** — IIT Delhi
-- **Chidroopa Kanaparthy** — Maharaja Agrasen Institute of Technology (MAIT)
-- **Chirag Sharma** — IIIT Vadodara
+- **[Chidroopa Kanaparthy](https://github.com/Chidroopakanaparthy)** — Maharaja Agrasen Institute of Technology (MAIT)
+- **[Chirag Sharma](https://github.com/chiraagsharma24)** — IIIT Vadodara
 - **Janhavi Kishor** — SRM University
 - **Aditi Raj** — IGDTUW
-- **Kkartik Aggarwal** — Delhi Technological University (DTU)
+- **[Kkartik Aggarwal](https://github.com/skigeek16)** — Delhi Technological University (DTU)
 - **Keshav Raj** — IIIT Delhi
 - **Pratyush Kumar** — KCC Institute of Technology and Management, A.K.T.U.
-- **Charushi** — IGDTUW
-- **Krish Bansal** — Delhi Technological University (DTU)
+- **[Charushi](https://github.com/Charushi06)** — IGDTUW
+- **[Krish Bansal](https://github.com/KrishBnsl)** — Delhi Technological University (DTU)
 - **Arnav Asthana** — IIIT Delhi
-- **Kushal Khemka** — Delhi Technological University (DTU)
-- **Amogh Saxena** — ADGIPS, Delhi
+- **[Kushal Khemka](https://github.com/Kushalkhemka)** — Delhi Technological University (DTU)
+- **[Amogh Saxena](https://github.com/SaxenaAmogh)** — ADGIPS, Delhi
 - **Khushi** — IGDTUW
 - **Hiya Trehan** — IGDTUW
 - **Puneet Kumar** — Indian Institute of Information Technology, Senapati, Manipur
