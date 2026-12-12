@@ -40,6 +40,37 @@ Choose a research paper, adapt a method to face verification, and compare it wit
 
 **[Read the contribution guide →](milestones/4-contribute-an-attack.md)**
 
+## Face verification attack toolkit
+
+This project uses the [face verification attack toolkit](https://github.com/cssanchit/face-recognition-transfer-attacks), a public codebase containing existing attack implementations and adaptations for a shared CNN-based face verification pipeline. Lesson 3 uses existing methods; lesson 4 explains how to propose, implement and evaluate an additional method for review. FaceSM is an objective used with attack methods, not a separate attack.
+
+The following contributors are credited in the toolkit for implementing, adapting or integrating methods. The research papers' original authors are credited separately in the [attack catalog](https://github.com/cssanchit/face-recognition-transfer-attacks#attack-catalog) and [contributor attribution](https://github.com/cssanchit/face-recognition-transfer-attacks/blob/main/CONTRIBUTORS.md).
+
+| Contributor | Institution as recorded in the toolkit |
+|---|---|
+| Vishaka | Delhi University |
+| Ananya Jain | Jaypee Institute of Information Technology, Noida |
+| Lakshita Sharma | Bhagwan Parshuram Institute of Technology |
+| Bhumika Singh | SRM Institute of Science and Technology |
+| Om Singh Rawat | IIT Delhi |
+| Chidroopa Kanaparthy | Maharaja Agrasen Institute of Technology (MAIT) |
+| Chirag Sharma | IIIT Vadodara |
+| Janhavi Kishor | SRM University |
+| Aditi Raj | IGDTUW |
+| Kkartik Aggarwal | Delhi Technological University (DTU) |
+| Keshav Raj | IIIT Delhi |
+| Pratyush Kumar | KCC Institute of Technology and Management, A.K.T.U. |
+| Charushi | IGDTUW |
+| Krish Bansal | Delhi Technological University (DTU) |
+| Arnav Asthana | IIIT Delhi |
+| Kushal Khemka | Delhi Technological University (DTU) |
+| Amogh Saxena | ADGIPS, Delhi |
+| Khushi | IGDTUW |
+| Hiya Trehan | IGDTUW |
+| Puneet Kumar | Indian Institute of Information Technology, Senapati, Manipur |
+
+Students can also contribute: complete the learning path, check the existing catalog, and follow the [contribution guide](milestones/4-contribute-an-attack.md) to propose and evaluate a method. Contributions are credited when accepted; inclusion follows maintainer review and is not guaranteed.
+
 ## Expected outcomes
 
 - An understanding of face verification, its decisions and common errors.
