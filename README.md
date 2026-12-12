@@ -44,6 +44,8 @@ Choose a research paper, adapt a method to face verification, and compare it wit
 
 This project uses the [face verification attack toolkit](https://github.com/cssanchit/face-recognition-transfer-attacks), a public codebase containing existing attack implementations and adaptations for a shared CNN-based face verification pipeline. Lesson 3 uses existing methods; lesson 4 explains how to propose, implement and evaluate an additional method for review. FaceSM is an objective used with attack methods, not a separate attack.
 
+**To contribute:** Complete lessons 1–3 and Quiz 2, check the existing catalog, and propose a method that is not already implemented. Adapt it, compare its results with an existing attack, and open a draft pull request to the toolkit for review. The [contribution guide](milestones/4-contribute-an-attack.md) explains each step. Accepted contributions are credited; inclusion is decided by the maintainers after review.
+
 The following contributors are credited in the toolkit for implementing, adapting or integrating methods. The research papers' original authors are credited separately in the [attack catalog](https://github.com/cssanchit/face-recognition-transfer-attacks#attack-catalog) and [contributor attribution](https://github.com/cssanchit/face-recognition-transfer-attacks/blob/main/CONTRIBUTORS.md).
 
 | Contributor | Institution as recorded in the toolkit |
@@ -68,8 +70,6 @@ The following contributors are credited in the toolkit for implementing, adaptin
 | Khushi | IGDTUW |
 | Hiya Trehan | IGDTUW |
 | Puneet Kumar | Indian Institute of Information Technology, Senapati, Manipur |
-
-Students can also contribute: complete the learning path, check the existing catalog, and follow the [contribution guide](milestones/4-contribute-an-attack.md) to propose and evaluate a method. Contributions are credited when accepted; inclusion follows maintainer review and is not guaranteed.
 
 ## Expected outcomes
 
