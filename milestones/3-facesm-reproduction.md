@@ -130,7 +130,7 @@ The reference evaluation uses Facenet512 for both attack generation and verifica
 
 ## Step 7 · Record your work
 
-Prepare one **2–3 page PDF** containing:
+Use the [sample report and calculation](report-guide.md) to structure one private **2–3 page PDF** containing:
 
 1. Your breach rate for each of the four attacks, beside its reference rate.
 2. Generated and failed image counts for each attack. If generation stops early, record the error and counts; do not calculate a 20-pair rate from incomplete output.

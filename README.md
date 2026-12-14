@@ -20,6 +20,19 @@ Start with basic Python, a browser, internet access and a Google account for Col
 
 ## Project structure
 
+```mermaid
+flowchart TD
+ A["1 · Decide if two faces match"] --> B["2 · Explore FGSM on a classifier"]
+ B --> C["Quiz 1 · Request dataset access"]
+ C --> D["3 · Evaluate verification decisions"]
+ D --> E["Private report and Quiz 2"]
+ E -.-> F["4 · Optional research contribution"]
+```
+
+**For each exercise**, write down what you expect before you run it. Keep one result with its settings. Explain whether it matched your prediction and name one thing the result cannot establish.
+
+[Key terms](milestones/1-face-verification.md#key-terms) · [Sample private report](milestones/report-guide.md) · [Interview practice](milestones/interview-preparation.md)
+
 Work through lessons 1–3 in order. The core project ends with the lesson 3 report and Quiz 2. Lesson 4 is optional.
 
 ### 1 · Understand face verification
@@ -30,7 +43,7 @@ Learn how face images become embeddings, how similarity and thresholds lead to a
 
 ### 2 · Study adversarial attacks
 
-Learn the ideas behind adversarial examples and FGSM. Run a classifier experiment with different perturbation budgets using the [FGSM worksheet](milestones/fgsm-worksheet.md), save your executed notebook and 1–2 page worksheet report, then submit [Quiz 1](https://forms.gle/WAP1PsQSv51t5KHu5).
+Learn the ideas behind adversarial examples and FGSM. Run a classifier experiment with different perturbation budgets using the [FGSM worksheet](milestones/fgsm-worksheet.md), save your executed notebook and 1–2 page worksheet report, then submit [Quiz 1 · Face verification and FGSM](https://forms.gle/WAP1PsQSv51t5KHu5).
 
 **[Start lesson 2 →](milestones/2-adversarial-attacks.md)**
 

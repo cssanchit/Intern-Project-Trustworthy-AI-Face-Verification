@@ -2,6 +2,15 @@
 
 **Goal:** Follow an image pair through a face verification system and explain its decision and errors. You do not need the dataset or a GPU. This lesson adapts the original internship Basics material into a self-contained guide.
 
+## Key terms
+
+- **Embedding** — a list of numbers a model produces from one face image.
+- **Cosine similarity** — a comparison of the directions of two embeddings. A higher score means greater similarity here.
+- **Threshold** — the minimum score that counts as a match. A score exactly at the threshold passes.
+- **False accept rate (FAR)** — different-person pairs accepted, divided by all different-person pairs.
+- **False reject rate (FRR)** — same-person pairs rejected, divided by all same-person pairs. In this exercise every pair gets a score, so this equals the false non-match rate (FNMR).
+- **Genuine accept rate (GAR)** — same-person pairs accepted, divided by all same-person pairs.
+
 ## 1. Verification and identification
 
 Face recognition uses a facial image to compare identities. In **verification (1:1)**, a person claims an identity and the system compares their image with that identity's reference. In **identification (1:N)**, the system searches among many enrolled identities. This project focuses on verification.

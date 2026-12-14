@@ -31,3 +31,14 @@ Explain why the reference run measures **same-model** behavior, not transfer, an
 ## 4 · Prepare a short project explanation
 
 In about two minutes, cover: the problem, what you personally did, one result with its denominator and settings, what it means, and one limitation or follow-up. If you contributed code, distinguish your changes from existing implementations and explain how another person can reproduce the comparison. Do not imply that a draft contribution was merged or that a result was independently verified unless that happened.
+
+## Mock interview
+
+Show one table from your private report to your supervisor. Answer without reading your notes.
+
+1. Which pairs belong in the denominator for a false accept rate?
+2. If two thresholds tie on accuracy, what would make you choose one over the other?
+3. Why might the final error count exceed the number of decisions that changed?
+4. Why do four perfect reference rates leave the ranking unresolved?
+
+For each answer, point to a number or use the lesson 1 example. Distinguish your own measurements from the supplied reference.

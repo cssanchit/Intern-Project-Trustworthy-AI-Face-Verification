@@ -109,6 +109,6 @@ Complete the [FGSM practical worksheet](fgsm-worksheet.md) using the TensorFlow 
 2. Explain why clipping is needed and why the perturbation budget must specify the pixel scale.
 3. Draw source → surrogate → perturbed source → victim comparison with a fixed reference. Explain same-model versus cross-model evaluation.
 4. Explain impersonation and dodging using the threshold rule, then describe mirror fusion and source separation in your own words.
-5. Complete [Quiz 1](https://forms.gle/WAP1PsQSv51t5KHu5) after the worksheet. Submit the form to record your response, then continue to [Run face verification attacks](3-facesm-reproduction.md).
+5. Complete [Quiz 1 · Face verification and FGSM](https://forms.gle/WAP1PsQSv51t5KHu5) after the worksheet. Submit the form to record your response, then continue to [Run face verification attacks](3-facesm-reproduction.md).
 
 **Checkpoint:** With epsilon 0.02, the output is `[0.22, 0.78, 1.0]` and the maximum change is 0.02.
