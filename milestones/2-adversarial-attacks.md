@@ -65,20 +65,27 @@ A **targeted** attack aims for a particular outcome, so its loss and direction m
 
 Suppose `x = [0.20, 0.80, 0.99]`, the input gradient is `[2.0, -0.5, 3.0]`, and `epsilon = 0.05`. Its sign is `[1, -1, 1]`. Add the signed step to obtain `[0.25, 0.75, 1.04]`; clip to `[0,1]` to get **`[0.25, 0.75, 1.00]`**. The largest absolute change is 0.05. This illustrates the arithmetic; the numbers are not a face model or proof of an attack.
 
-Run the example:
+Copy the entire block into **one Python code cell** in a blank Colab notebook. Press **Shift + Enter**. This example uses only Python and three numbers.
 
-```bash
-python - <<'PY'
+```python
 x = [0.20, 0.80, 0.99]
 gradient = [2.0, -0.5, 3.0]
 epsilon = 0.05
-adv = [min(1.0, max(0.0, a + epsilon * (1 if g > 0 else -1 if g < 0 else 0))) for a, g in zip(x, gradient)]
-print('adversarial:', [round(v, 2) for v in adv])
-print('maximum change:', round(max(abs(a-b) for a, b in zip(x, adv)), 2))
-PY
+
+adv = []
+for value, slope in zip(x, gradient):
+    # Keep just the direction. A zero slope leaves the component unchanged.
+    direction = 1 if slope > 0 else -1 if slope < 0 else 0
+    proposed = value + epsilon * direction
+    # Clip each proposed value to the valid range for this example.
+    adv.append(min(1.0, max(0.0, proposed)))
+
+changes = [abs(after - before) for before, after in zip(x, adv)]
+print("adversarial:", [round(v, 2) for v in adv])
+print("maximum change:", round(max(changes), 2))
 ```
 
-Expected: `adversarial: [0.25, 0.75, 1.0]` and `maximum change: 0.05`. The command uses a Unix-style shell. On Windows, run the Python statements inside a Python interpreter instead.
+You should see `adversarial: [0.25, 0.75, 1.0]` and `maximum change: 0.05`. The last component moves only 0.01. Explain why before trying a different epsilon.
 
 ## 4. Apply the idea to verification
 
@@ -91,9 +98,17 @@ The attacker modifies the source image, and the reference remains fixed. Evaluat
 
 FaceSM combines mirror-fused embeddings and source separation. Read the overview in the [attack repository](https://github.com/cssanchit/face-recognition-transfer-attacks): mirror fusion combines the original and horizontally flipped views; source separation adds a term involving the original source embedding. The next lesson uses existing attack implementations with the FaceSM objective.
 
-![Illustration of dodging and impersonation](../assets/basics/attack-goals.png)
+### Read the decision before and after
 
-*The original Basics illustration contrasts dodging and impersonation. A specific experiment must define the source, reference and matching threshold.*
+Use a threshold of **0.40** for these invented scores. Read each row from left to right.
+
+| True identity | Original score | Changed score | Outcome |
+|---|---|---|---|
+| Same person | 0.65 → accept | 0.35 → reject | False reject (dodging) |
+| Different people | 0.30 → reject | 0.45 → accept | False accept (impersonation) |
+| Different people | 0.30 → reject | 0.39 → reject | Still correct |
+
+**Check yourself.** The last score rose by 0.09. Why did the decision stay the same? What if the final score were exactly 0.40?
 
 ![Illustration of a transfer attack from a source model to a different target model](../assets/basics/transfer-attack.png)
 

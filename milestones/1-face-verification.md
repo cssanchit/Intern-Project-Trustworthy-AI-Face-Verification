@@ -32,17 +32,35 @@ A **genuine pair** contains two images of the same person. An **impostor pair** 
 3. **Feature extraction:** a model such as FaceNet or ArcFace converts each crop into an embedding: a vector of numbers representing facial features. Different models can produce different embeddings.
 4. **Matching:** compare the two embeddings. Cosine similarity measures their directional agreement; higher scores indicate a closer match in this lesson. With threshold `t`, accept when `similarity >= t`, otherwise reject. Some systems use distances instead, where the direction of the rule is reversed.
 
-```text
-image A → detect → align/crop → embedding A ┐
-                                              ├→ cosine similarity → threshold → accept/reject
-image B → detect → align/crop → embedding B ┘
+```mermaid
+flowchart TD
+ A["Photo A"] --> AA["Detect, align and crop"]
+ B["Photo B"] --> BB["Detect, align and crop"]
+ AA --> EA["Embedding A"]
+ BB --> EB["Embedding B"]
+ EA --> S["Cosine similarity"]
+ EB --> S
+ S --> Q{"Score ≥ threshold?"}
+ Q -->|Yes| Y["Accept the match"]
+ Q -->|No| N["Reject the match"]
 ```
 
-![Face detection, alignment, embedding, comparison and thresholding](../assets/basics/verification-pipeline.png)
+### Follow one pair by hand
 
-*The original Basics diagram shows cosine similarity: a score at or above the threshold is a match.*
+Suppose the same model turns two photos into the short example vectors `A = (1, 0)` and `B = (3, 4)`. Real embeddings usually have many more components.
 
-For `t = 0.40`, scores 0.39, 0.40 and 0.70 produce **reject, accept, accept**. Equality is accepted because the rule uses `>=`. A threshold is a decision setting, not an inherent guarantee of identity. Lighting, pose, occlusion and image quality can affect scores.
+1. Multiply corresponding components and add them. The dot product is `1 × 3 + 0 × 4 = 3`.
+2. Compute the lengths. A has length 1 and B has length `√(3² + 4²) = 5`.
+3. Divide the dot product by the product of the lengths. The cosine similarity is `3 / (1 × 5) = 0.60`.
+
+**Predict the decision.** What happens at thresholds 0.60 and 0.61? Does changing the threshold change either embedding?
+
+<details>
+<summary>Check your answer</summary>
+
+At 0.60 the pair passes because equality counts. At 0.61 it fails. The embeddings and score stay fixed. To know whether either decision was correct, you still need the true identity label.
+
+</details>
 
 ## 3. Read score distributions
 

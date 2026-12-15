@@ -1,0 +1,42 @@
+# Restricted lesson 3 downloads, extracted images and local copies
+*LFW-VGGFace2-20-pairs*.zip
+*LFW-VGGFace2-20-pairs*/
+*dataset_extractedfaces*.zip
+dataset_extractedfaces/
+lfw_pairs/
+vggface2_pairs/
+images/
+private/
+data/
+datasets/
+*.jpg
+*.jpeg
+*.png
+*.webp
+!/assets/basics/*.png
+
+# Private manifests, per-pair scores, generated files and student reports
+*.csv
+*.xlsx
+outputs/
+adv_outputs/
+facesm_student_*/
+reports/
+*.pdf
+*.docx
+*.ipynb
+.ipynb_checkpoints/
+
+# Local credentials and environment
+tokens/
+token*.txt
+.env
+.env.*
+credentials*.json
+client_secret*.json
+*.pem
+*.key
+.venv/
+__pycache__/
+*.pyc
+.DS_Store

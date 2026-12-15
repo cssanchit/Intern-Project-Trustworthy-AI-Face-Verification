@@ -23,8 +23,9 @@ Start with basic Python, a browser, internet access and a Google account for Col
 ```mermaid
 flowchart TD
  A["1 · Decide if two faces match"] --> B["2 · Explore FGSM on a classifier"]
- B --> C["Quiz 1 · Request dataset access"]
- C --> D["3 · Evaluate verification decisions"]
+ B --> C["Quiz 1"]
+ C --> R["3 · Request dataset access"]
+ R -->|After approval| D["Evaluate verification decisions"]
  D --> E["Private report and Quiz 2"]
  E -.-> F["4 · Optional research contribution"]
 ```
@@ -55,7 +56,7 @@ Apply existing attacks to a fixed set of face pairs, calculate similarity and br
 
 ### 4 · Research contribution
 
-Choose a research paper, adapt a method to face verification, and compare it with an existing baseline. Share your code and results through a draft pull request for review. This is an advanced step; a contribution is considered for inclusion after review, and acceptance is not guaranteed.
+Choose a research paper, adapt a method to face verification, and compare it with an existing baseline. Submit code and **aggregate results only** in a draft pull request. Keep the dataset, file names and individual scores private. The maintainers review contributions before deciding whether to include them.
 
 **[Read the contribution guide →](milestones/4-contribute-an-attack.md)**
 
@@ -101,4 +102,6 @@ Use the [concept and interview guide](milestones/interview-preparation.md) to pr
 
 ## Getting help
 
-For conceptual or code questions, open a GitHub issue without including private images, dataset links, credentials, or personal information. For dataset access, use the request form linked in step 3. Do not post personal details or dataset links in a public issue.
+For dataset access, follow [Lesson 3, Step 2](milestones/3-facesm-reproduction.md#step-2--request-data-and-locate-the-pairs). You can finish both earlier lessons and Quiz 1 without the dataset.
+
+For a concept or code question, open a GitHub issue with a small, invented example. Remove personal information, file paths, private links and credentials from error messages and screenshots.

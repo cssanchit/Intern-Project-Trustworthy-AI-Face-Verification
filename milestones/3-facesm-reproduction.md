@@ -30,15 +30,13 @@ Use **Facenet512** as the attacker for all four. Set `source_lambda` to **0.20**
 
 ## Step 2 · Request data and locate the pairs
 
-The private dataset package contains `pairs-20.csv`. Use it without changing its rows or order. It contains:
+1. Sign in to the Google account you want to use for Drive. Complete the [dataset access request form](https://docs.google.com/forms/d/e/1FAIpQLSc5sfjMsdYsk49NxrbC8xC6zwHEvJ2hbbWVI9p9HXYiNR5E1g/viewform) with your name, institution and account email. Upload a student ID image or PDF. You may cover numbers that are unnecessary for confirming your student status.
+2. Wait for the maintainer to review your request and confirm permission to share the data. Submitting the form does not grant access. While you wait, review the [example report](report-guide.md).
+3. After approval, use the private Drive link to download `LFW-VGGFace2-20-pairs-with-manifest.zip`. Extract it into a **private folder outside both Git repositories**. Keep the original filenames and CSV rows in their supplied order.
 
-- 10 impersonation pairs and 10 dodging pairs;
-- 5 pairs for each goal from LFW and 5 pairs for each goal from VGGFace2;
-- a unique row ID for each pair.
+LFW and VGGFace2 contain third-party images. The maintainer must verify the applicable terms and permissions before sharing. If the crops cannot be shared, ask the maintainer privately about an approved way to obtain them. Do not redistribute the data or post access links or ID documents.
 
-The CSV contains relative image paths, not image files. When you are ready for this exercise, submit the [dataset access request form](https://docs.google.com/forms/d/e/1FAIpQLSc5sfjMsdYsk49NxrbC8xC6zwHEvJ2hbbWVI9p9HXYiNR5E1g/viewform). Provide your name, institution, the Google account email to authorize, and a student ID image or PDF. You may cover sensitive numbers not needed to verify student status. Google sign-in is required for the upload. The maintainer will review your request and contact you; submitting the form does not grant access automatically. If approved, download `LFW-VGGFace2-20-pairs-with-manifest.zip` from the private Drive link provided by the maintainer and extract it. Access depends on applicable dataset terms and any required permissions. LFW and VGGFace2 contain third-party images; a copy of the data is not itself permission to redistribute it. The maintainer must verify the applicable source terms and rights before sharing any crops. If sharing the prepared face crops is not permitted, ask the maintainer for an approved way to obtain the data. Do not post personal details or dataset links in a public issue. Set `--dataset-root` to the directory that contains the `lfw_pairs/` and `vggface2_pairs/` folders. Do not rename the crops or edit the sample CSV.
-
-After approval and confirmation that the data may be shared with you, follow the maintainer’s private instructions to obtain and extract the data. Check that your folder has this structure (the actual parent path can be different):
+**Check the extracted folder.** The CSV lists relative paths to images in the folder next to it.
 
 ```text
 pairs-20.csv
@@ -47,23 +45,29 @@ dataset_extractedfaces/
 └── vggface2_pairs/
 ```
 
-The CSV tells the runner which source and reference images to use; it does not contain the images. Keep the CSV and downloaded dataset private. In the commands below, replace `/path/to/pairs-20.csv` with the actual path to this extracted file.
+Use the full path to `pairs-20.csv` wherever you see `/path/to/pairs-20.csv`. The dataset root is the folder containing both `lfw_pairs/` and `vggface2_pairs/`.
+
+**Check the sample.** There are 20 different pairs with unique IDs. Each dataset contributes five impersonation pairs and five dodging pairs. If the file is incomplete, request a fresh copy rather than editing it.
 
 ## Step 3 · Set up the repositories
 
-First clone this learning repository and the attack repository into the same parent directory. Run these commands in a terminal (macOS or Linux):
+Clone the two repositories side by side. Skip any clone you already have. If you already have the toolkit, run `git fetch origin` inside it before the checkout step. The pinned toolkit revision includes extra Git ignore rules for private files. Only documentation and ignore rules changed from the [reference run](reference-results.md#reference-run-details). The experiment code and requirements file are unchanged.
+
+Run these commands in a terminal on macOS or Linux. Use Python 3.12 if available, as in the reference environment. If your system calls it `python3`, use `python3 -m venv .venv` when creating the environment.
 
 ```bash
 git clone https://github.com/cssanchit/Intern-Project-Trustworthy-AI-Face-Verification.git
 git clone https://github.com/cssanchit/face-recognition-transfer-attacks.git
 cd face-recognition-transfer-attacks
-git checkout 685b987b75fa1e6b68c2d8136ed2a795540aeec2
+git checkout e3e97be88e1b66890a1876236c7aa906d7810382
 python -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
 ```
 
-If you already cloned the learning repository, skip its clone command and note its location. The commands below use a Unix-style shell; Windows users can use Git Bash, including `source .venv/Scripts/activate` to activate the environment. The reference run used Python 3.12; dependencies in the attack repository are not pinned, so installation or results can vary. The first run may need internet access to download model weights. If DeepFace cannot write to your home directory, choose a writable cache folder before running: `export DEEPFACE_HOME=/path/to/writable/cache`.
+Git may report a **detached HEAD** because the exercise uses a fixed revision. This is expected for Lesson 3.
+
+On Windows with Git Bash, use `source .venv/Scripts/activate` to activate the environment. Package versions are unpinned, so installation or results can vary. The first run may need internet access to download model weights. If DeepFace cannot write to your home directory, set `DEEPFACE_HOME` to a writable cache folder.
 
 ## Step 4 · Generate adversarial images
 
@@ -100,7 +104,7 @@ python ../Intern-Project-Trustworthy-AI-Face-Verification/milestones/summarize_s
   --pairs-csv "/path/to/pairs-20.csv"
 ```
 
-If a file is missing, check the dataset and output paths. If scores are missing, report the failure rather than treating missing values as breaches or successes. The helper requires all 20 rows for each attack.
+The summary checks both CSVs for 20 distinct pairs, nonempty IDs and paths, the expected group counts and matching row details. If it reports a mismatch, check that the files came from the same run and the original manifest. Keep the error in your private notes. Never fill missing scores with zeros.
 
 **Checkpoint:** The first command saves one row per pair in `similarity_scores.csv`. The second prints each attack's breach count, percentage and mean impact. Keep the CSV private because it contains image paths.
 

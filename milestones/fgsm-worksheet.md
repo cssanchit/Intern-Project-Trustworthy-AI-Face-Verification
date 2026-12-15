@@ -19,7 +19,7 @@ Read [Understand adversarial attacks](2-adversarial-attacks.md), then open the [
 | 0.05 | | | | | |
 | 0.1 | | | | | |
 
-4. Show the original image and perturbed images for **at least two nonzero epsilon values**. To calculate all four norms, add **one new code cell** after the tutorial cell containing `perturbations = create_adversarial_pattern(image, label)`, paste the following code, and run it once. It calculates each norm from the **clipped adversarial image minus the original input**, in the model's `[-1, 1]` scale:
+4. Show the original image and the results for **at least two nonzero epsilon values**. To calculate both norms for each row, add **one new code cell** after the tutorial cell containing `perturbations = create_adversarial_pattern(image, label)`. Paste the following code and run it once. It measures the difference between the clipped image and the original on the model's `[-1, 1]` scale.
 
 ```python
 for eps in [0.0, 0.01, 0.05, 0.1]:
@@ -33,10 +33,11 @@ for eps in [0.0, 0.01, 0.05, 0.1]:
 L∞ is the largest absolute component change; L2 is the Euclidean norm across all image components. Clipping can make the observed changes smaller than the un-clipped step. The same numeric epsilon has a different meaning on a different input scale.
 
 For epsilon 0, both norms should be zero. For each other row, L∞ should be no greater than epsilon, apart from tiny floating-point rounding. If you see `NameError` for `image` or `perturbations`, run the preceding tutorial cells in order and rerun this cell. Write down the error if a download or runtime step still fails.
-5. Explain why predictions or confidence might change, what each norm measures, and one limitation of drawing conclusions from a single image. A successful label change is not guaranteed; report what you actually observe.
+
+5. Explain why predictions or confidence might change, what each norm measures, and one limitation of drawing conclusions from a single image. Report what you observe even if the label stays the same.
 
 ## Keep your work
 
 Save your executed notebook or a viewable Colab link and a **1–2 page PDF** containing the table, images, explanation, environment details (Python and TensorFlow versions), and sources. Keep your files private unless you choose to share them with the maintainer. Do not include private face images or dataset links in a public issue or pull request.
 
-Return to [Understand adversarial attacks](2-adversarial-attacks.md) and complete [Quiz 1 · Face verification and FGSM](https://forms.gle/WAP1PsQSv51t5KHu5).
+Return to the [Lesson 2 checkpoint](2-adversarial-attacks.md#6-practice-and-checkpoint). Finish those questions and submit [Quiz 1 · Face verification and FGSM](https://forms.gle/WAP1PsQSv51t5KHu5) once. Then continue to [Lesson 3](3-facesm-reproduction.md).

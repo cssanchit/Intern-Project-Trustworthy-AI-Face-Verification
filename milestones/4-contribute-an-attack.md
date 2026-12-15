@@ -42,6 +42,14 @@ This small sample cannot establish that a method is generally better. Do not cha
 
 Prepare a short report with the paper link, your implementation and adaptation, a results table, any failures, and the steps needed to repeat your work. Explain what the results show and their limits, including any cases where your method did not improve the matched baseline.
 
-On GitHub, push your branch to your fork and open a **draft pull request** targeting the public attack repository. Link your proposal issue and a report containing only information suitable for public sharing. Describe how to install dependencies, run your method, and regenerate the table. If the full report contains private images or paths, share that copy with the maintainer privately instead. The maintainer will review the implementation, attribution and results, and independently check the work using the approved data. Respond to feedback and provide any requested files privately. Promising results do not guarantee acceptance; the maintainers decide whether to merge the contribution.
+**Before your first push**, review the files and changes in every commit on your branch. A public fork and a draft pull request are both visible to others.
 
-Keep face images, generated images, dataset links, identity documents, tokens and private file paths out of public issues and pull requests. Share any required private artifacts with the maintainer through the agreed private channel.
+| Include in the public contribution | Keep in your private workspace |
+|---|---|
+| Code, paper credit, setup notes and commands with placeholder paths | Credentials, private paths, student IDs and Drive links |
+| Aggregate counts, rates, averages and limitations | The archive, `pairs-20.csv`, filenames, row IDs and per-pair scores |
+| A short summary of the comparison | Face images, generated images, raw logs and the full Lesson 3 PDF |
+
+Push the reviewed branch to your fork. Open a **draft pull request** against the [public toolkit](https://github.com/cssanchit/face-recognition-transfer-attacks), link the proposal issue and explain how to reproduce the aggregate table. Share any requested private material only through the agreed private channel.
+
+The maintainer will review attribution, code and results and independently check the comparison on approved data. Respond to the review comments. The maintainers decide whether to merge the contribution.
