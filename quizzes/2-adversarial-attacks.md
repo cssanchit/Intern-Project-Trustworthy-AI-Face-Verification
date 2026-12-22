@@ -24,4 +24,4 @@ Choose one answer for each question, then expand the answer key. Use this page f
 
 </details>
 
-Review [lesson 2](../milestones/2-adversarial-attacks.md) for the concepts. After completing the [lesson 3 experiment](../milestones/3-facesm-reproduction.md), submit [Quiz 2 on Google Forms](https://docs.google.com/forms/d/e/1FAIpQLSeSWBl1HeDdkWwvs8TIl1lA24I8lNSqceGVCzDrSwj9FCK2rg/viewform) to record your answers for the internship.
+Review [lesson 2](../milestones/2-adversarial-attacks.md) for the concepts. After the experiment, [return to Lesson 3 for Quiz 2](../milestones/3-facesm-reproduction.md#step-8--complete-quiz-2).

@@ -30,7 +30,7 @@ Use **Facenet512** as the attacker for all four. Set `source_lambda` to **0.20**
 
 ## Step 2 · Request data and locate the pairs
 
-1. Sign in to the Google account you want to use for Drive. Complete the [dataset access request form](https://docs.google.com/forms/d/e/1FAIpQLSc5sfjMsdYsk49NxrbC8xC6zwHEvJ2hbbWVI9p9HXYiNR5E1g/viewform) with your name, institution and account email. Upload a student ID image or PDF. You may cover numbers that are unnecessary for confirming your student status.
+1. Sign in to the Google account you want to use for Drive. Complete the [dataset access request form](https://docs.google.com/forms/d/e/1FAIpQLSc5sfjMsdYsk49NxrbC8xC6zwHEvJ2hbbWVI9p9HXYiNR5E1g/viewform) with your name, institution and account email. Upload one student ID image or PDF (up to 10 MB). You may cover numbers that are unnecessary for confirming your student status.
 2. Wait for the maintainer to review your request and confirm permission to share the data. Submitting the form does not grant access. While you wait, review the [example report](report-guide.md).
 3. After approval, use the private Drive link to download `LFW-VGGFace2-20-pairs-with-manifest.zip`. Extract it into a **private folder outside both Git repositories**. Keep the original filenames and CSV rows in their supplied order.
 

@@ -38,6 +38,6 @@ For epsilon 0, both norms should be zero. For each other row, L∞ should be no 
 
 ## Keep your work
 
-Save your executed notebook or a viewable Colab link and a **1–2 page PDF** containing the table, images, explanation, environment details (Python and TensorFlow versions), and sources. Keep your files private unless you choose to share them with the maintainer. Do not include private face images or dataset links in a public issue or pull request.
+Keep a private copy of your executed notebook and a **1–2 page PDF** containing the table, images, explanation, environment details (Python and TensorFlow versions), and sources. If a mentor requests a review, share your copy privately with that person as a Viewer. Do not include private face images or dataset links in a public issue or pull request.
 
-Return to the [Lesson 2 checkpoint](2-adversarial-attacks.md#6-practice-and-checkpoint). Finish those questions and submit [Quiz 1 · Face verification and FGSM](https://forms.gle/WAP1PsQSv51t5KHu5) once. Then continue to [Lesson 3](3-facesm-reproduction.md).
+[Return to Lesson 2 for the checkpoint and Quiz 1 →](2-adversarial-attacks.md#6-practice-and-checkpoint)

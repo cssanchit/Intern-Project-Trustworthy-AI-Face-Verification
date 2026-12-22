@@ -22,4 +22,4 @@ Choose one answer for each question, then expand the answer key and explain any 
 
 </details>
 
-After lesson 1, continue to [lesson 2](../milestones/2-adversarial-attacks.md) and finish its [worksheet](../milestones/fgsm-worksheet.md). Then submit [Quiz 1 on Google Forms](https://forms.gle/WAP1PsQSv51t5KHu5) to record your answers for the internship.
+After lesson 1, continue to [lesson 2](../milestones/2-adversarial-attacks.md) and finish its [worksheet](../milestones/fgsm-worksheet.md). Then return to the [Lesson 2 checkpoint for Quiz 1](../milestones/2-adversarial-attacks.md#6-practice-and-checkpoint).

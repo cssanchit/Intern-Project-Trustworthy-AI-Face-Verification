@@ -2,11 +2,11 @@
 
 ![Face verification and adversarial robustness project overview](assets/project-banner.svg)
 
-This student project introduces face verification and the evaluation of adversarial attacks. It combines foundational lessons, practical experiments, quizzes, and an optional research contribution. The material can be used for a summer or winter internship.
+Start with two photos and a similarity score. Decide whether the faces match, explore how small image changes affect predictions and learn to explain errors. **Lessons 1–2 and Quiz 1 are open without dataset approval.** Request the private dataset at Lesson 3. The optional fourth lesson builds on that experiment.
 
 [**Start with face verification →**](milestones/1-face-verification.md)
 
-Interested in language models? Explore the [Generative AI project](https://github.com/cssanchit/Intern-Project-Trustworthy-AI-GenAI).
+[View all internship projects](https://github.com/cssanchit#internship-projects)
 
 ## Why this project matters
 
@@ -16,7 +16,9 @@ The exercises cover similarity scores, threshold-based decisions, adversarial pe
 
 ## Before you begin
 
-Start with basic Python, a browser, internet access and a Google account for Colab and quizzes. You can complete lessons 1 and 2 before requesting any data. For an internship, agree a deadline and a private way to share your notebook and reports with the maintainer. Each quiz records your verified Google account email and your answers.
+- **Start here** — You’ll need a browser, basic Python and a Google account for Colab and quizzes. Each Google Forms quiz records your verified email and answers. Practice pages are for self-study.
+- **Keep your work private** — Save your own notebook and reports. If you’re working with a mentor, use the private channel you agree on. Only enter personal details in the access form.
+- **At Lesson 3** — Request access using your Google account and one student ID image or PDF. Wait for approval before downloading the data. You can explore the sample report while you wait.
 
 ## Project structure
 
@@ -44,13 +46,13 @@ Learn how face images become embeddings, how similarity and thresholds lead to a
 
 ### 2 · Study adversarial attacks
 
-Learn the ideas behind adversarial examples and FGSM. Run a classifier experiment with different perturbation budgets using the [FGSM worksheet](milestones/fgsm-worksheet.md), save your executed notebook and 1–2 page worksheet report, then submit [Quiz 1 · Face verification and FGSM](https://forms.gle/WAP1PsQSv51t5KHu5).
+Explore adversarial examples with the Fast Gradient Sign Method (FGSM). Run a classifier experiment with different perturbation budgets using the [FGSM worksheet](milestones/fgsm-worksheet.md), save your executed notebook and 1–2 page worksheet report, then take [Quiz 1 at the Lesson 2 checkpoint](milestones/2-adversarial-attacks.md#6-practice-and-checkpoint).
 
 **[Start lesson 2 →](milestones/2-adversarial-attacks.md)**
 
 ### 3 · Run face verification attacks
 
-Apply existing attacks to a fixed set of face pairs, calculate similarity and breach rates, and compare your results with a reference run. At the start of the lesson, request access to the private dataset. You will also need Git, a local Python environment and disk space for model weights and outputs. You can use a CPU, though the experiment can take substantial time. Once you have finished the experiment, save the private 2–3 page report and complete [Quiz 2](https://docs.google.com/forms/d/e/1FAIpQLSeSWBl1HeDdkWwvs8TIl1lA24I8lNSqceGVCzDrSwj9FCK2rg/viewform).
+Apply existing attacks to a fixed set of face pairs, calculate similarity and breach rates, and compare your results with a reference run. At the start of the lesson, request access to the private dataset. You will also need Git, a local Python environment and disk space for model weights and outputs. You can use a CPU, though the experiment can take substantial time. Once you have finished the experiment, save the private 2–3 page report and complete [Quiz 2 at the end of Lesson 3](milestones/3-facesm-reproduction.md#step-8--complete-quiz-2).
 
 **[Start lesson 3 →](milestones/3-facesm-reproduction.md)**
 
@@ -64,7 +66,7 @@ Choose a research paper, adapt a method to face verification, and compare it wit
 
 This project uses the [face verification attack toolkit](https://github.com/cssanchit/face-recognition-transfer-attacks), a public codebase containing existing attack implementations and adaptations for a shared CNN-based face verification pipeline. Lesson 3 uses existing methods; lesson 4 explains how to propose, implement and evaluate an additional method for review. FaceSM is an objective used with attack methods, not a separate attack.
 
-**To contribute:** Complete lessons 1–3 and Quiz 2, check the existing catalog, and propose a method that is not already implemented. Adapt it, compare its results with an existing attack, and open a draft pull request to the toolkit for review. The [contribution guide](milestones/4-contribute-an-attack.md) explains each step. Accepted contributions are credited; inclusion is decided by the maintainers after review.
+**To contribute:** Complete lessons 1–3 and both quizzes, check the existing catalog, and propose a method that is not already implemented. Adapt it, compare its results with an existing attack, and open a draft pull request to the toolkit for review. The [contribution guide](milestones/4-contribute-an-attack.md) explains each step. Accepted contributions are credited; inclusion is decided by the maintainers after review.
 
 The following contributors are credited in the toolkit for implementing, adapting or integrating methods. The research papers' original authors are credited separately in the [attack catalog](https://github.com/cssanchit/face-recognition-transfer-attacks#attack-catalog) and [contributor attribution](https://github.com/cssanchit/face-recognition-transfer-attacks/blob/main/CONTRIBUTORS.md).
 

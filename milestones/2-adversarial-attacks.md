@@ -1,6 +1,6 @@
 # Understand adversarial attacks
 
-**Goal:** Understand how an adversarial example is constructed, run a small numerical FGSM exercise, and connect it to face verification. You can run the numerical example in a blank Python 3 notebook in Colab. The worksheet then downloads a sample image and a pretrained classifier. A CPU runtime is sufficient for both exercises.
+**Goal:** Understand how an adversarial example is constructed, try the Fast Gradient Sign Method (FGSM) on a numerical example, and connect it to face verification. You can run the numerical example in a blank Python 3 notebook in Colab. The worksheet then downloads a sample image and a pretrained classifier. A CPU runtime is sufficient for both exercises.
 
 ## 1. What is an adversarial example?
 
@@ -124,6 +124,9 @@ Complete the [FGSM practical worksheet](fgsm-worksheet.md) using the TensorFlow 
 2. Explain why clipping is needed and why the perturbation budget must specify the pixel scale.
 3. Draw source → surrogate → perturbed source → victim comparison with a fixed reference. Explain same-model versus cross-model evaluation.
 4. Explain impersonation and dodging using the threshold rule, then describe mirror fusion and source separation in your own words.
-5. Complete [Quiz 1 · Face verification and FGSM](https://forms.gle/WAP1PsQSv51t5KHu5) after the worksheet. Submit the form to record your response, then continue to [Run face verification attacks](3-facesm-reproduction.md).
 
-**Checkpoint:** With epsilon 0.02, the output is `[0.22, 0.78, 1.0]` and the maximum change is 0.02.
+**Check your calculation.** With epsilon 0.02, the output is `[0.22, 0.78, 1.0]` and the maximum change is 0.02.
+
+**Quiz 1 covers Lessons 1 and 2.** Once you’ve finished the worksheet, open [Quiz 1 · Face verification and FGSM](https://forms.gle/WAP1PsQSv51t5KHu5). Sign in with your Google account. The form records your verified email and answers. Submit once, then return here.
+
+[Continue to Lesson 3 · Request dataset access →](3-facesm-reproduction.md)

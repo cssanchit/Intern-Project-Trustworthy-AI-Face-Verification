@@ -4,7 +4,7 @@
 
 Choose a recent research paper, implement one attack or transfer-improvement method that is not already in our public repository, and evaluate it on the same face verification sample used in the previous step. Share your code and results for review. If the maintainers can verify the work and consider it suitable, they may include it in the [public attack repository](https://github.com/cssanchit/face-recognition-transfer-attacks).
 
-Complete the first three steps and Quiz 2 before starting.
+This lesson is optional. Start after finishing Lessons 1–3 and both quizzes.
 
 ## 1. Select a research paper
 
