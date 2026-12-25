@@ -21,6 +21,12 @@ Start with a few approved image pairs. Check that the output files are created, 
 
 ## 3. Compare your results
 
+Start with five **invented** pairs. Both methods lead to three incorrect verification decisions. Before reading on, find the pairs where they disagree.
+
+![Methods A and B both have errors on pairs 1 and 2. Only A has an error on 3 and only B on 4. Both are correct on 5.](../assets/basics/paired-review.svg)
+
+This is a **paired comparison**. Each method sees the same examples. Here one error disappears on pair 3 and another appears on pair 4, so the total stays at 60%. In your private notes, count how often only A, only B, both or neither produced an error. Those four counts should add up to the number of complete pairs. Share only aggregate counts.
+
 Use the same 20 pairs from the private dataset package in [the previous lesson](3-facesm-reproduction.md), Facenet512 attacker and evaluator, preprocessing, dataset thresholds, attack goals and objective settings as the [reference results](reference-results.md), when your method supports them. Record and explain any necessary differences.
 
 Run your method and at least one existing attack under the **same settings and on the same pairs**. Use a separate output directory for each run. The previous reference table is useful context; label your newly generated baseline results separately.

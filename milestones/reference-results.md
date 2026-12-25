@@ -13,6 +13,8 @@ These are the instructor's results for the exact sample in the private `pairs-20
 
 The breach rule and impact formula are defined in [Run face verification attacks](3-facesm-reproduction.md). Rates are computed over all 20 pairs (10 LFW and 10 VGGFace2), with the dataset-specific thresholds listed there. Per-pair scores and image filenames are kept private.
 
+All four rates reached the maximum on this sample. This **ceiling effect** leaves no room for the rate to distinguish the methods. Mean impact still varies because it measures how far scores moved. Cosine similarity can range from −1 to +1, so a change can exceed 1. For example, a move from −0.20 to 0.85 is a change of 1.05. Impact is measured in score units, not percentages.
+
 ## Reference run details
 
 - FaceSM repository commit: `685b987b75fa1e6b68c2d8136ed2a795540aeec2`

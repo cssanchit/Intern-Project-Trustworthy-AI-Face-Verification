@@ -1,6 +1,6 @@
 # Understand face verification
 
-**Goal:** Follow an image pair through a face verification system and explain its decision and errors. You do not need the dataset or a GPU. This lesson adapts the original internship Basics material into a self-contained guide.
+Your phone asks for a PIN even though the face on the screen is yours. Where could the check have gone wrong? Follow two photos through the system, calculate a match score and see how the same score can lead to two decisions. You can do this on paper or in a blank Python cell without a dataset or GPU.
 
 ## Key terms
 
@@ -53,6 +53,10 @@ Suppose the same model turns two photos into the short example vectors `A = (1, 
 2. Compute the lengths. A has length 1 and B has length `√(3² + 4²) = 5`.
 3. Divide the dot product by the product of the lengths. The cosine similarity is `3 / (1 × 5) = 0.60`.
 
+![Vector B has length 5 and extends 3 units along A, so the cosine is 0.60.](../assets/basics/cosine-angle.svg)
+
+Imagine stretching B to (6, 8). Its length doubles to 10 and the dot product doubles to 6. Their ratio stays at 0.60 because the angle stays the same. For nonzero vectors, [cosine similarity](https://en.wikipedia.org/wiki/Cosine_similarity) ranges from −1 for opposite directions to +1 for the same direction. A score of 0.60 does **not** mean a 60% chance that the faces belong to the same person.
+
 **Predict the decision.** What happens at thresholds 0.60 and 0.61? Does changing the threshold change either embedding?
 
 <details>
@@ -99,7 +103,27 @@ Example: among 100 impostor pairs, 2 are accepted, so FAR is 2%. Among 80 genuin
 3. Using the four decisions, calculate FAR, GAR and FNMR. Explain what happens to each pair if the threshold changes to 0.55.
 4. In a short paragraph explain one cause of error and why a single score is not proof of identity.
 
-**Checkpoint:** At 0.40 the example has one false reject and one false accept, so FAR, GAR and FNMR are each 50%. At 0.55, 0.60 is accepted and the other three scores are rejected.
+<details>
+<summary>Check your decisions and move the threshold in Python</summary>
+
+![At 0.40, genuine A is rejected and impostor D is accepted. B and C are correct.](../assets/basics/pair-cutoff.svg)
+
+Imagine sliding the purple line to the right. D moves to the reject side once the threshold passes 0.50. A was already rejected. Neither score changes.
+
+Run this in a blank Python 3 cell. Each group has two pairs, so one mistake changes its error rate by 50 percentage points.
+
+```python
+genuine = [0.38, 0.60]   # A, B
+impostor = [0.30, 0.50]  # C, D
+for threshold in (0.40, 0.55):
+    far = sum(s >= threshold for s in impostor) / len(impostor)
+    gar = sum(s >= threshold for s in genuine) / len(genuine)
+    print(f"{threshold:.2f}  FAR {far:.0%}  GAR {gar:.0%}  FNMR {1-gar:.0%}")
+```
+
+At 0.40 all three rates are 50%. At 0.55 FAR falls to zero, while GAR and FNMR stay at 50%. Only B passes.
+
+</details>
 
 ### Which threshold would you choose?
 

@@ -6,6 +6,8 @@
 
 Read [Understand adversarial attacks](2-adversarial-attacks.md), then open the [TensorFlow FGSM tutorial](https://www.tensorflow.org/tutorials/generative/adversarial_fgsm). Select **Run in Google Colab**, sign in if needed, and save your own copy. A CPU runtime is sufficient. The tutorial downloads the pretrained MobileNetV2 model, its class labels, and a sample image, so internet access is needed. Run the cells in order and record any errors.
 
+The [three-number example](2-adversarial-attacks.md#3-work-through-a-numerical-example) used a scale from 0 to 1. Here the scale runs from −1 to 1, a span of 2. A step of 0.05 covers 2.5% of that span. Keep the worksheet values as given and calculate both norms on this scale.
+
 ## Your tasks
 
 1. Run the tutorial cells in order once. Find the cell defining `create_adversarial_pattern`: `tape.watch(input_image)` tells TensorFlow to track the input, and `tape.gradient(loss, input_image)` calculates its gradient. The tutorial sets `pretrained_model.trainable = False`; it does not update model weights. Identify the original predicted label and confidence, the loss used to calculate the input gradient, and the input range used by MobileNetV2. In your own words, explain what the gradient sign and epsilon do.

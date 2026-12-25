@@ -63,7 +63,11 @@ A **targeted** attack aims for a particular outcome, so its loss and direction m
 
 ## 3. Work through a numerical example
 
-Suppose `x = [0.20, 0.80, 0.99]`, the input gradient is `[2.0, -0.5, 3.0]`, and `epsilon = 0.05`. Its sign is `[1, -1, 1]`. Add the signed step to obtain `[0.25, 0.75, 1.04]`; clip to `[0,1]` to get **`[0.25, 0.75, 1.00]`**. The largest absolute change is 0.05. This illustrates the arithmetic; the numbers are not a face model or proof of an attack.
+Take three input values `[0.20, 0.80, 0.99]`. With gradient `[2.0, −0.5, 3.0]`, the signs tell us to move up, down and up. Predict which component will move the least when the step size is 0.05.
+
+![The third component starts at 0.99 and stops at 1.00, moving just 0.01. The first two move by 0.05 each.](../assets/basics/clip-example.svg)
+
+The third component has the largest gradient magnitude, yet it moves the least because it is near the upper limit. The worksheet measures the changes **after clipping**.
 
 Copy the entire block into **one Python code cell** in a blank Colab notebook. Press **Shift + Enter**. This example uses only Python and three numbers.
 
@@ -86,6 +90,18 @@ print("maximum change:", round(max(changes), 2))
 ```
 
 You should see `adversarial: [0.25, 0.75, 1.0]` and `maximum change: 0.05`. The last component moves only 0.01. Explain why before trying a different epsilon.
+
+Now compare two ways to describe the same change. **L∞** takes the largest absolute change, 0.05. **L2** measures the length of the whole change vector, just like the embedding length in Lesson 1. Here it is `√(0.05² + 0.05² + 0.01²) ≈ 0.0714`. L2 can exceed epsilon even when every component stays within budget.
+
+Try this in the same cell after the previous code. Compare the result with a change to just one component.
+
+```python
+for delta in (changes, [0.05, 0, 0]):
+    print("L∞", round(max(map(abs, delta)), 4),
+          "L2", round(sum(d*d for d in delta)**0.5, 4))
+```
+
+Both have L∞ of 0.05. Only the second has L2 of 0.05. Neither number tells you whether the predicted label changed.
 
 ## 4. Apply the idea to verification
 

@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 310" width="700" height="310" font-family="Arial, sans-serif" role="img"><title>Which pairs pass at 0.40?</title>
+<rect x="0" y="0" width="700" height="310" rx="14" fill="#f5f8fc"/>
+<text x="24" y="40" font-size="26" fill="#142c47" text-anchor="start" font-weight="700">Which pairs pass at 0.40?</text>
+<text x="22" y="128" font-size="20" fill="#142c47" text-anchor="start" font-weight="400">Same person</text>
+<line x1="210" y1="121" x2="644" y2="121" stroke="#47617b" stroke-width="2"/>
+<text x="22" y="219" font-size="20" fill="#142c47" text-anchor="start" font-weight="400">Different people</text>
+<line x1="210" y1="212" x2="644" y2="212" stroke="#47617b" stroke-width="2"/>
+<text x="210" y="267" font-size="18" fill="#47617b" text-anchor="middle" font-weight="400">0.30</text>
+<text x="282" y="267" font-size="18" fill="#47617b" text-anchor="middle" font-weight="400">0.35</text>
+<text x="354" y="267" font-size="18" fill="#47617b" text-anchor="middle" font-weight="400">0.40</text>
+<text x="426" y="267" font-size="18" fill="#47617b" text-anchor="middle" font-weight="400">0.45</text>
+<text x="498" y="267" font-size="18" fill="#47617b" text-anchor="middle" font-weight="400">0.50</text>
+<text x="570" y="267" font-size="18" fill="#47617b" text-anchor="middle" font-weight="400">0.55</text>
+<text x="642" y="267" font-size="18" fill="#47617b" text-anchor="middle" font-weight="400">0.60</text>
+<line x1="354" y1="86" x2="354" y2="237" stroke="#693db7" stroke-width="3"/>
+<text x="268" y="78" font-size="21" fill="#47617b" text-anchor="middle" font-weight="400">Reject</text>
+<text x="505" y="78" font-size="21" fill="#693db7" text-anchor="middle" font-weight="400">Accept at or above 0.40</text>
+<circle cx="325.2" cy="121" r="9" fill="#ac4909"/>
+<text x="325.2" y="154" font-size="22" fill="#ac4909" text-anchor="middle" font-weight="700">A</text>
+<circle cx="642" cy="121" r="9" fill="#086a81"/>
+<text x="642" y="154" font-size="22" fill="#086a81" text-anchor="middle" font-weight="700">B</text>
+<circle cx="210" cy="212" r="9" fill="#086a81"/>
+<text x="210" y="194" font-size="22" fill="#086a81" text-anchor="middle" font-weight="700">C</text>
+<circle cx="498" cy="212" r="9" fill="#ac4909"/>
+<text x="498" y="194" font-size="22" fill="#ac4909" text-anchor="middle" font-weight="700">D</text>
+<text x="350" y="298" font-size="20" fill="#ac4909" text-anchor="middle" font-weight="400">Orange marks the two mistakes, A and D.</text>
+</svg>

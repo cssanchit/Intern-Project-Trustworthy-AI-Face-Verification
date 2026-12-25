@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 288" width="700" height="288" font-family="Arial, sans-serif" role="img"><title>Same total, different decisions</title>
+<rect x="0" y="0" width="700" height="288" rx="14" fill="#f5f8fc"/>
+<text x="24" y="40" font-size="26" fill="#142c47" text-anchor="start" font-weight="700">Same total, different decisions</text>
+<text x="25" y="131" font-size="22" fill="#142c47" text-anchor="start" font-weight="700">Method A</text>
+<text x="224" y="87" font-size="20" fill="#47617b" text-anchor="middle" font-weight="400">Pair 1</text>
+<rect x="180" y="105" width="88" height="41" rx="6" fill="#ac4909"/>
+<text x="224" y="133" font-size="20" fill="white" text-anchor="middle" font-weight="400">Error</text>
+<text x="325" y="87" font-size="20" fill="#47617b" text-anchor="middle" font-weight="400">Pair 2</text>
+<rect x="281" y="105" width="88" height="41" rx="6" fill="#ac4909"/>
+<text x="325" y="133" font-size="20" fill="white" text-anchor="middle" font-weight="400">Error</text>
+<text x="426" y="87" font-size="20" fill="#47617b" text-anchor="middle" font-weight="400">Pair 3</text>
+<rect x="382" y="105" width="88" height="41" rx="6" fill="#ac4909"/>
+<text x="426" y="133" font-size="20" fill="white" text-anchor="middle" font-weight="400">Error</text>
+<text x="527" y="87" font-size="20" fill="#47617b" text-anchor="middle" font-weight="400">Pair 4</text>
+<rect x="483" y="105" width="88" height="41" rx="6" fill="#086a81"/>
+<text x="527" y="133" font-size="20" fill="white" text-anchor="middle" font-weight="400">Correct</text>
+<text x="628" y="87" font-size="20" fill="#47617b" text-anchor="middle" font-weight="400">Pair 5</text>
+<rect x="584" y="105" width="88" height="41" rx="6" fill="#086a81"/>
+<text x="628" y="133" font-size="20" fill="white" text-anchor="middle" font-weight="400">Correct</text>
+<text x="25" y="194" font-size="22" fill="#142c47" text-anchor="start" font-weight="700">Method B</text>
+<rect x="180" y="168" width="88" height="41" rx="6" fill="#ac4909"/>
+<text x="224" y="196" font-size="20" fill="white" text-anchor="middle" font-weight="400">Error</text>
+<rect x="281" y="168" width="88" height="41" rx="6" fill="#ac4909"/>
+<text x="325" y="196" font-size="20" fill="white" text-anchor="middle" font-weight="400">Error</text>
+<rect x="382" y="168" width="88" height="41" rx="6" fill="#086a81"/>
+<text x="426" y="196" font-size="20" fill="white" text-anchor="middle" font-weight="400">Correct</text>
+<rect x="483" y="168" width="88" height="41" rx="6" fill="#ac4909"/>
+<text x="527" y="196" font-size="20" fill="white" text-anchor="middle" font-weight="400">Error</text>
+<rect x="584" y="168" width="88" height="41" rx="6" fill="#086a81"/>
+<text x="628" y="196" font-size="20" fill="white" text-anchor="middle" font-weight="400">Correct</text>
+<text x="350" y="258" font-size="22" fill="#142c47" text-anchor="middle" font-weight="400">Both have 3 errors out of 5. Check pairs 3 and 4.</text>
+</svg>

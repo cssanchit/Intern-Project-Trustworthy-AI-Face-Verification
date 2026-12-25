@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 285" width="700" height="285" font-family="Arial, sans-serif" role="img"><title>Clipping changes the last step</title>
+<rect x="0" y="0" width="700" height="285" rx="14" fill="#f5f8fc"/>
+<text x="24" y="40" font-size="26" fill="#142c47" text-anchor="start" font-weight="700">Clipping changes the last step</text>
+<text x="75" y="82" font-size="20" fill="#47617b" text-anchor="middle" font-weight="400">Start</text>
+<text x="230" y="82" font-size="20" fill="#47617b" text-anchor="middle" font-weight="400">Proposed</text>
+<text x="404" y="82" font-size="20" fill="#47617b" text-anchor="middle" font-weight="400">After clipping</text>
+<text x="600" y="82" font-size="20" fill="#47617b" text-anchor="middle" font-weight="400">Actual change</text>
+<text x="75" y="120" font-size="23" fill="#142c47" text-anchor="middle" font-weight="400">0.20</text>
+<text x="230" y="120" font-size="23" fill="#142c47" text-anchor="middle" font-weight="400">0.25</text>
+<text x="404" y="120" font-size="23" fill="#142c47" text-anchor="middle" font-weight="400">0.25</text>
+<text x="600" y="120" font-size="23" fill="#142c47" text-anchor="middle" font-weight="700">+0.05</text>
+<text x="150" y="120" font-size="22" fill="#47617b" text-anchor="middle" font-weight="400">→</text>
+<text x="308" y="120" font-size="22" fill="#47617b" text-anchor="middle" font-weight="400">→</text>
+<text x="75" y="169" font-size="23" fill="#142c47" text-anchor="middle" font-weight="400">0.80</text>
+<text x="230" y="169" font-size="23" fill="#142c47" text-anchor="middle" font-weight="400">0.75</text>
+<text x="404" y="169" font-size="23" fill="#142c47" text-anchor="middle" font-weight="400">0.75</text>
+<text x="600" y="169" font-size="23" fill="#142c47" text-anchor="middle" font-weight="700">−0.05</text>
+<text x="150" y="169" font-size="22" fill="#47617b" text-anchor="middle" font-weight="400">→</text>
+<text x="308" y="169" font-size="22" fill="#47617b" text-anchor="middle" font-weight="400">→</text>
+<rect x="20" y="188" width="660" height="43" rx="6" fill="#ffeddb"/>
+<text x="75" y="218" font-size="23" fill="#ac4909" text-anchor="middle" font-weight="400">0.99</text>
+<text x="230" y="218" font-size="23" fill="#ac4909" text-anchor="middle" font-weight="400">1.04</text>
+<text x="404" y="218" font-size="23" fill="#ac4909" text-anchor="middle" font-weight="400">1.00</text>
+<text x="600" y="218" font-size="23" fill="#ac4909" text-anchor="middle" font-weight="700">+0.01</text>
+<text x="150" y="218" font-size="22" fill="#47617b" text-anchor="middle" font-weight="400">→</text>
+<text x="308" y="218" font-size="22" fill="#47617b" text-anchor="middle" font-weight="400">→</text>
+<text x="350" y="270" font-size="20" fill="#47617b" text-anchor="middle" font-weight="400">The input must stay between 0 and 1.</text>
+</svg>

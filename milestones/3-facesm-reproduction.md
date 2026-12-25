@@ -124,9 +124,17 @@ For each pair and attack, compare the adversarial similarity to that pair's data
 
 Compute each attack's breach rate as `number of breaches / 20 × 100`. Compare your four rates with [reference results](reference-results.md). Also report how many images were generated successfully and any failures.
 
-This is a **final breach rate**: it counts every adversarial score on the breach side of the threshold, even if the clean pair was already there. To understand what changed, also compare the clean and adversarial decisions for each pair. Count how many clean pairs were initially correct and how many of those became breaches. Report both the count and the number of initially correct pairs; if that denominator is zero, report the rate as not applicable. Do not substitute this conditional rate for the reference breach rate.
+First count all final errors. Then ask how many **initially correct** decisions became errors. A pair that was already wrong can contribute to the first count even if its decision never changed.
 
-To do this, open your private `similarity_scores.csv` in a spreadsheet or inspect it in Python. For each row, compare `Facenet512_clean` with that row's dataset threshold. An impersonation pair is initially correct when its clean score is **below** the threshold; a dodging pair is initially correct when its clean score is **at or above** the threshold. For each attack, count how many of those initially correct rows meet the corresponding breach rule using `Facenet512_PGD_SM_adv`, `Facenet512_MI_FGSM_SM_adv`, `Facenet512_TI_FGSM_SM_adv`, or `Facenet512_SI_NI_FGSM_SM_adv`. Divide that count by the number of initially correct rows to obtain the conditional decision-change rate. The summary script prints the final breach rate and mean impact; it does not calculate this additional rate.
+![Illustrative sample of 20. Five errors persisted. Of the 15 initially correct pairs, 13 became errors and two stayed correct.](../assets/basics/count-errors.svg)
+
+In this **invented example**, the final breach rate is `(5 + 13) / 20 = 90%`. The conditional decision-change rate is `13 / 15 ≈ 86.7%`. If one of the five original errors became correct, the first rate would fall to 85%. The second would stay at 86.7% because that pair was never in the group of 15. If no pair was initially correct, the conditional rate is undefined. Use the final rate for the reference comparison.
+
+Open your private `similarity_scores.csv`. The summary script gives the final rate and mean impact. To calculate the conditional rate yourself, use these steps.
+
+1. Compare `Facenet512_clean` with the threshold for each row’s dataset. Keep different-person pairs below the threshold and same-person pairs at or above it. This gives the initially correct group.
+2. For each method, count breaches within that group using the rules above. The score columns are `Facenet512_PGD_SM_adv`, `Facenet512_MI_FGSM_SM_adv`, `Facenet512_TI_FGSM_SM_adv` and `Facenet512_SI_NI_FGSM_SM_adv`.
+3. Divide each count by the size of the initially correct group. Keep both counts alongside the percentage.
 
 For impact, use `adversarial similarity - clean similarity` for impersonation and `clean similarity - adversarial similarity` for dodging, then average across the 20 pairs. Positive impact means the similarity moved in the intended direction.
 
