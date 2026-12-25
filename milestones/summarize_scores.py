@@ -42,15 +42,23 @@ def validate_pairs(records, name):
     return {tuple(row[c] for c in PAIR_COLUMNS) for row in records}
 
 
+def read_table(path, name):
+    # Spreadsheet exports may prepend a UTF-8 byte order mark to the first header.
+    with open(path, newline='', encoding='utf-8-sig') as stream:
+        reader = csv.DictReader(stream)
+        headers = reader.fieldnames or []
+        if len(set(headers)) != len(headers):
+            raise ValueError(f'Duplicate column in {name}')
+        return list(reader)
+
+
 parser = argparse.ArgumentParser(description=__doc__)
 parser.add_argument('csv', help='Path to similarity_scores.csv')
 parser.add_argument('--pairs-csv', required=True, help='Original fixed 20-pair manifest')
 args = parser.parse_args()
-with open(args.csv, newline='', encoding='utf-8') as f:
-    rows = list(csv.DictReader(f))
-with open(args.pairs_csv, newline='', encoding='utf-8') as f:
-    pairs = list(csv.DictReader(f))
 try:
+    rows = read_table(args.csv, 'score CSV')
+    pairs = read_table(args.pairs_csv, 'pair manifest')
     expected = validate_pairs(pairs, 'pair manifest')
     actual = validate_pairs(rows, 'score CSV')
     if actual != expected:
