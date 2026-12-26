@@ -21,7 +21,8 @@ class SummaryTests(unittest.TestCase):
                     self.pairs.append(dict(row_id=str(n), dataset=dataset, attack_type=goal,
                                            img1=f'fake/source-{n}', img2=f'fake/reference-{n}'))
 
-    def summarize(self, scores=None, duplicate_in=None, encoding="utf-8"):
+    def summarize(self, scores=None, duplicate_in=None, encoding="utf-8",
+                  extra_in=None, extra_fields=()):
         # Both files intentionally share the same metadata unless testing a mismatch.
         scores = [row.copy() for row in (self.pairs if scores is None else scores)]
         for row in scores:
@@ -36,7 +37,13 @@ class SummaryTests(unittest.TestCase):
                         fields.append(fields[-1])
                     writer = csv.DictWriter(stream, fieldnames=fields)
                     writer.writeheader()
-                    writer.writerows(records)
+                    if name == extra_in:
+                        writer.writerows(records[:-1])
+                        # DictWriter cannot emit surplus fields; write the last row directly.
+                        csv.writer(stream).writerow(
+                            [records[-1].get(field, '') for field in fields] + list(extra_fields))
+                    else:
+                        writer.writerows(records)
             return subprocess.run(
                 [sys.executable, str(SCRIPT), 'scores.csv', '--pairs-csv', 'pairs.csv'],
                 cwd=temp, capture_output=True, text=True, check=False,
@@ -72,6 +79,26 @@ class SummaryTests(unittest.TestCase):
                 self.assertEqual(result.stdout, '')
                 self.assertIn('Duplicate column', result.stderr)
                 self.assertNotIn('fake/', result.stderr)
+
+    def test_extra_row_fields_fail_without_printing_private_values(self):
+        for filename, name in [('scores.csv', 'score CSV'), ('pairs.csv', 'pair manifest')]:
+            for extra_fields in [('fake/private,extra',), ('',), ('fake/extra', '')]:
+                with self.subTest(filename=filename, extra_fields=extra_fields):
+                    result = self.summarize(extra_in=filename, extra_fields=extra_fields)
+                    self.assertNotEqual(result.returncode, 0)
+                    self.assertEqual(result.stdout, '')
+                    self.assertEqual(result.stderr,
+                                     f'Invalid pair data: Extra fields in {name} at row 21\n')
+
+    def test_named_extra_columns_and_quoted_values_remain_valid(self):
+        expected = self.summarize()
+        self.assertEqual(expected.returncode, 0, expected.stderr)
+        for row in self.pairs:
+            row['img1'] += ', "quoted"'
+            row['notes'] = 'fake/optional, "quoted"'
+        result = self.summarize(encoding='utf-8-sig')
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertEqual(result.stdout, expected.stdout)
 
     def test_utf8_bom_preserves_first_column(self):
         result = self.summarize(encoding='utf-8-sig')

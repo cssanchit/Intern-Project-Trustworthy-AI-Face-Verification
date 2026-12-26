@@ -49,7 +49,13 @@ def read_table(path, name):
         headers = reader.fieldnames or []
         if len(set(headers)) != len(headers):
             raise ValueError(f'Duplicate column in {name}')
-        return list(reader)
+        records = []
+        for number, row in enumerate(reader, start=2):
+            # DictReader puts fields beyond the header under the None key.
+            if None in row:
+                raise ValueError(f'Extra fields in {name} at row {number}')
+            records.append(row)
+        return records
 
 
 parser = argparse.ArgumentParser(description=__doc__)
